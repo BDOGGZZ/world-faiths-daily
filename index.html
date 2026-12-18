@@ -268,6 +268,29 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 .out:focus-visible{outline:3px solid var(--ink)}
 .err{color:var(--ink);font-weight:700;margin-top:10px}
 @media(max-width:600px){.stats.six{grid-template-columns:repeat(2,minmax(0,1fr))}header .acctb{padding:0 12px}}
+/* tabs and welcome page */
+@media(max-width:480px){header .wrap{flex-wrap:nowrap;gap:8px}header b{font-size:18px;white-space:nowrap}header .acctb{padding:0 10px;font-size:14px;max-width:8.5em}}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.tab{min-height:calc(100dvh - 140px)}.tab[hidden]{display:none}
+.tab>.daily,.tab>.lead,.tab>.prof{min-height:inherit}
+.tab.fromR{animation:tabR .22s ease-out}.tab.fromL{animation:tabL .22s ease-out}
+@keyframes tabR{from{transform:translateX(36px);opacity:.2}}@keyframes tabL{from{transform:translateX(-36px);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.tab{animation:none!important}}
+.daily .wrap.one{display:block;max-width:760px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:#000;border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom,0px);touch-action:pan-y}
+.tabbar button{flex:1 1 0;max-width:150px;min-height:67px;border:0;background:none;color:#c4c4c4;font:600 13px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border-top:3px solid transparent}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current]{color:#ffc21a;border-top-color:#ffc21a}.tabbar button:hover{color:#fff}.tabbar button[aria-current]:hover{color:#ffc21a}
+.tabbar button:focus-visible{outline:3px solid #ffc21a;outline-offset:-4px}
+.welcome{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px max(20px,5vw);background:#000;color:#fff;overflow-y:auto}
+.welcome[open]{display:grid}.welcome>div{margin:auto;width:100%;max-width:460px}
+.wf{width:76px;height:76px;color:#ffc21a;display:block;margin-left:-8px}
+.welcome h2{font-size:clamp(34px,9vw,48px);margin-top:10px}.wl{font-size:20px;line-height:1.4;color:#d4d4d4;margin:14px 0 0}
+.welcome ul{list-style:none;padding:0;margin:24px 0 6px;display:grid;gap:16px}.welcome li{border-left:4px solid #ffc21a;padding-left:14px;line-height:1.45;color:#d4d4d4}.welcome li b{display:block;color:#fff;font-size:18px}
+.wout{width:100%;min-height:54px;margin-top:16px;border:2px solid #fff;border-radius:16px;background:none;color:#fff;font:700 17px "Source Sans 3",system-ui,sans-serif;cursor:pointer}.wout:hover{background:#fff;color:#111}.wout[disabled]{opacity:.6;cursor:default}
+.welcome button:focus-visible,.welcome a:focus-visible,.wlink:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ws{font-size:14px;color:#b5b5b5;margin:12px 0 0}.ws:empty{display:none}
+.wlink{background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -290,11 +313,67 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 
 <header class="band" style="padding-block:14px">
  <div class="wrap">
-  <b>World faiths and their scriptures</b>
-  <div><nav aria-label="Page sections"><a href="#daily">Daily reading</a><a class="acct-only" href="#leaderboard">Leaderboard</a><a href="#overview">Overview</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav><button class="acctb" id="inst" type="button" hidden>Get the app</button><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
+  <b>Religion Daily</b>
+  <div><button class="acctb" id="inst" type="button" hidden>Get the app</button><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
  </div>
 </header>
 
+
+<div class="tab" data-t="today">
+<section class="daily band" id="daily">
+ <div class="wrap">
+  <div>
+   <h2>Read a little scripture every day</h2>
+   <p class="lede">Read one short part of each book you chose, then answer a quick question. Finish them all to keep your streak.</p>
+   <div class="stats">
+    <div class="stat" id="st-streak"><b><svg viewBox="0 0 24 24" class="flame" aria-hidden="true"><use href="#s-flame"/></svg><em id="streak" style="font-style:normal">0</em></b><span>day streak</span></div>
+    <div class="stat"><b id="todayN">0 of 10</b><span>read today</span></div>
+    <div class="stat"><b id="xp">0</b><span>total XP</span></div>
+   </div>
+   <div class="week" id="week" aria-label="Last seven days"></div>
+   <button class="go" id="go" type="button">Start today's reading</button>
+   <button class="out pickb" id="toBooks" type="button">Choose your books</button>
+   <p class="save" id="save">Loading your progress</p>
+  </div>
+  <div>
+   <ol class="path" id="path" aria-label="Today's readings"></ol>
+  </div>
+ </div>
+</section>
+
+</div>
+
+<div class="tab" data-t="books" hidden>
+<section class="daily band" id="books">
+ <div class="wrap one">
+   <h2>Your books</h2>
+   <p class="lede">Pick what you want to study, see how far you are, and go to any book or chapter.</p>
+   <button class="out pickb" id="pickB" type="button">Choose your books</button>
+   <div class="tracks"><h3 style="font-size:24px">How far you are in each book</h3><div id="trk" style="display:grid;gap:10px"></div></div>
+ </div>
+</section>
+</div>
+
+<div class="tab" data-t="leaders" hidden>
+<section class="lead band acct-only" id="leaderboard">
+ <div class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="lede">Readers with the longest streaks going right now, and the most XP of all time. Sign in to join.</p>
+  <div class="tabs" role="group" aria-label="Sort the leaderboard"><button type="button" data-b="streak" aria-pressed="true">Streak</button><button type="button" data-b="xp" aria-pressed="false">XP</button></div>
+  <ol class="board" id="board"></ol>
+ </div>
+</section>
+
+</div>
+
+<div class="tab" data-t="profile" hidden>
+<section class="prof band acct-only" id="profile">
+ <div class="wrap" id="profileBody"></div>
+</section>
+
+</div>
+
+<div class="tab" data-t="faiths" hidden>
 <section class="hero band">
  <div class="wrap">
   <div>
@@ -310,41 +389,6 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
    <div class="core"><div><strong>Ten faiths</strong><br><span>ordered by number of followers</span></div></div>
   </div>
  </div>
-</section>
-
-<section class="daily band" id="daily">
- <div class="wrap">
-  <div>
-   <h2>Read a little scripture every day</h2>
-   <p class="lede">Choose which of the ten holy books you want to study. Each day you get one short reading from each one you chose, plus one quick question to check you read it. Finish them all to keep your streak going. Tomorrow picks up right where you stopped, so over time you read each book from beginning to end.</p>
-   <div class="stats">
-    <div class="stat" id="st-streak"><b><svg viewBox="0 0 24 24" class="flame" aria-hidden="true"><use href="#s-flame"/></svg><em id="streak" style="font-style:normal">0</em></b><span>day streak</span></div>
-    <div class="stat"><b id="todayN">0 of 10</b><span>read today</span></div>
-    <div class="stat"><b id="xp">0</b><span>total XP</span></div>
-   </div>
-   <div class="week" id="week" aria-label="Last seven days"></div>
-   <button class="go" id="go" type="button">Start today's reading</button>
-   <button class="out pickb" id="pickB" type="button">Choose your books</button>
-   <p class="save" id="save">Loading your progress</p>
-   <div class="tracks"><h3>How far you are in each book</h3><div id="trk" style="display:grid;gap:10px"></div></div>
-  </div>
-  <div>
-   <ol class="path" id="path" aria-label="Today's readings"></ol>
-  </div>
- </div>
-</section>
-
-<section class="lead band acct-only" id="leaderboard">
- <div class="wrap">
-  <h2>Leaderboard</h2>
-  <p class="lede">Readers with the longest streaks going right now, and the most XP of all time. Sign in to join.</p>
-  <div class="tabs" role="group" aria-label="Sort the leaderboard"><button type="button" data-b="streak" aria-pressed="true">Streak</button><button type="button" data-b="xp" aria-pressed="false">XP</button></div>
-  <ol class="board" id="board"></ol>
- </div>
-</section>
-
-<section class="prof band acct-only" id="profile">
- <div class="wrap" id="profileBody"></div>
 </section>
 
 <nav class="jump band" style="padding-block:0" aria-label="Jump to a religion"><div class="wrap scroll" id="jump"></div></nav>
@@ -375,8 +419,22 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
   <p>Lists of the "top ten" religions differ. Some also include Confucianism, Zoroastrianism or Chinese folk religion. Each faith holds many schools and views; these summaries describe widely shared beliefs and are written to inform, not to rank or judge any tradition.</p>
   <p>Verses are quoted from common English translations, which differ in wording.</p>
   <p><a href="privacy.html">Privacy policy and account deletion</a></p>
+  <p><button class="wlink" id="wAgain" type="button">See the welcome page</button></p>
  </div>
 </footer>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Main"><button type="button" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.7 3-2 4.600-2 7.400a2 2 0 0 0 4 .2c0-1-.4-1.800-.6-2.800 2.200 1.500 3.600 3.700 3.600 6.200a5 5 0 0 1-10 0C7 9.400 12 8 12 3z"/></svg><span>Today</span></button><button type="button" data-t="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.700v13.600C7 18.100 10 18.600 12 20c2-1.400 5-1.900 8.500-1.700V4.700C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Books</span></button><button type="button" data-t="faiths"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg><span>Faiths</span></button><button type="button" data-t="leaders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H4c0 3 1 4.500 3.300 5M17 5.500h3c0 3-1 4.500-3.300 5M12 14v4M8 20h8"/></svg><span>Leaders</span></button><button type="button" data-t="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c.8-4 4-6 8-6s7.200 2 8 6"/></svg><span>Profile</span></button></nav>
+<dialog class="welcome" id="welcome" aria-labelledby="wT"><div>
+ <svg class="wf" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flame"/></svg>
+ <h2 id="wT">Welcome to Religion Daily</h2>
+ <p class="wl">Ten faiths. Their holy books. A few minutes a day.</p>
+ <ul><li><b>Choose your books.</b> Study one scripture or all ten, from the Bible to the Quran to the Tao Te Ching.</li><li><b>Read a little every day.</b> Read a short passage, answer one question and earn XP.</li><li><b>Keep your streak.</b> Come back tomorrow and pick up right where you stopped.</li></ul>
+ <button class="go" id="wGo" type="button">Start reading</button>
+ <button class="wout" id="wSign" type="button" hidden>Sign in with Google</button>
+ <p class="ws" id="wErr" aria-live="polite"></p>
+ <p class="ws">You can read without an account. <a href="privacy.html">Privacy policy</a></p>
+</div></dialog>
 
 <script>
 {
@@ -478,6 +536,42 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 <dialog class="getapp pick" id="pickD" aria-labelledby="pkT"><h2 id="pkT">Choose your books</h2><p class="save">Your place in every book is kept, so you can change this any time.</p><button class="out" id="pkAll" type="button">Select all</button><div class="pkl" id="pkList"></div><div class="pkf"><button class="out" id="pkX" type="button">Cancel</button><button class="go" id="pkSave" type="button">Save</button></div></dialog>
 <dialog class="getapp" id="goD" aria-labelledby="goT"><h2 id="goT"></h2><div class="gof"><label><span id="goAl">Book</span><select id="goA"></select></label><label id="goBw"><span>Chapter</span><select id="goB"></select></label></div><p class="save" id="goN"></p><div class="pkf"><button class="out" id="goX" type="button">Cancel</button><button class="go" id="goS" type="button">Read from here</button></div></dialog>
 <dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
+<script>
+{
+const tabs=()=>[...document.querySelectorAll("#tabbar button:not([hidden])")].map(b=>b.dataset.t);
+const panel=t=>document.querySelector(`.tab[data-t="${t}"]`);
+const HASH={today:"daily",books:"books",faiths:"faiths",leaders:"leaderboard",profile:"profile"};
+const BY=Object.fromEntries(Object.entries(HASH).map(([t,h])=>[h,t]));
+const at={};let cur="today";
+const jumpTo=y=>scrollTo({top:y,behavior:"instant"});
+const show=(t,dir)=>{
+ if(!tabs().includes(t))t="today";
+ if(t!==cur){at[cur]=scrollY;const o=tabs();dir=dir||(o.indexOf(t)>o.indexOf(cur)?"fromR":"fromL");cur=t;
+  document.querySelectorAll(".tab").forEach(p=>{p.hidden=p.dataset.t!==t;p.classList.remove("fromR","fromL")});
+  const p=panel(t);p.classList.add(dir);p.addEventListener("animationend",()=>p.classList.remove(dir),{once:true});
+  jumpTo(at[t]||0);dispatchEvent(new CustomEvent("tabshow",{detail:t}))}
+ document.querySelectorAll("#tabbar button").forEach(b=>b.dataset.t===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))};
+const go=t=>{if(t===cur){scrollTo({top:0});return}show(t);if(cur===t)history.pushState(null,"","#"+HASH[t])};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(BY[h]||!h)return show(BY[h]||"today");
+ const el=document.getElementById(h),p=el&&el.closest(".tab");if(p){show(p.dataset.t);el.scrollIntoView({behavior:"instant"})}else show("today")};
+window.goTab=go;
+document.getElementById("tabbar").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
+document.getElementById("toBooks").onclick=()=>go("books");
+addEventListener("hashchange",route);addEventListener("appready",route);
+/* swipe left or right anywhere to change tabs */
+let s=null;
+addEventListener("touchstart",e=>{s=null;const t=e.touches[0],el=e.target;
+ if(e.touches.length>1||!el.closest||el.closest("dialog,.lesson,input,select,textarea")||(window.visualViewport&&visualViewport.scale>1.05))return;
+ const r=el.closest(".scroll");if(r&&r.scrollWidth>r.clientWidth+2)return;
+ if(t.clientX<24||t.clientX>innerWidth-24)return;
+ s={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+addEventListener("touchmove",e=>{if(e.touches.length>1)s=null},{passive:true});
+addEventListener("touchcancel",()=>{s=null},{passive:true});
+addEventListener("touchend",e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y,q=Date.now()-s.t;s=null;
+ if(q>800||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||String(getSelection()))return;
+ const o=tabs(),n=o[o.indexOf(cur)+(dx<0?1:-1)];if(n)go(n)},{passive:true});
+}
+</script>
 <div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Daily reading">
  <div class="ltop"><button class="x" id="lx" type="button" aria-label="Close">&times;</button><div class="bar10" aria-hidden="true"><span id="lbar"></span></div><span class="lxp" id="lxp"></span></div>
  <div class="lbody" id="lbody"><div id="lin"></div></div>
@@ -729,7 +823,7 @@ async function startFirebase(){
  try{
   if(!window.firebase){await load(SDK+"firebase-app-compat.js");await Promise.all([load(SDK+"firebase-auth-compat.js"),load(SDK+"firebase-firestore-compat.js")])}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(FB_CFG);
-  FBX={auth:firebase.auth(),db:firebase.firestore()};
+  FBX={auth:firebase.auth(),db:firebase.firestore()};$("wSign").disabled=false;$("wSign").textContent="Sign in with Google";
  }catch(e){A.err="Accounts could not load. Check your connection and refresh.";drawAccount();return}
  FBX.auth.getRedirectResult().catch(e=>{A.err=signErr(e);drawAccount()});
  FBX.auth.onAuthStateChanged(async u=>{
@@ -746,7 +840,7 @@ async function startFirebase(){
    S=rd?merge(S,rd):S;rollover();saveLocal();
    remote={save:async s=>{await pRef.set(s);const p={...myProfile(),since:A.profile.since||Date.now()};await prRef.set(p,{merge:true});A.profile={...A.profile,...p}},okMsg:"Progress saved to your account, so it follows you to any device."};
    render();await push();loadBoard();
-   if(!S.askAt&&A.user===u&&!document.querySelector("dialog[open]")&&!L.classList.contains("on"))ask();
+   if(A.user===u)maybeAsk();
   }catch(e){note("Saved on this device. Your account could not be reached just now.")}
   drawAccount();
  });
@@ -757,7 +851,7 @@ const signErr=e=>{const c=e&&e.code||"";
  if(c==="auth/network-request-failed")return"No connection. Check your internet and try again.";
  return"Sign in did not work. Please try again."};
 const signIn=async()=>{if(!FBX)return;A.err="";const p=new firebase.auth.GoogleAuthProvider();
- try{await FBX.auth.signInWithPopup(p)}catch(e){
+ try{await FBX.auth.signInWithPopup(p);closeWel()}catch(e){
   if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-environment"){try{await FBX.auth.signInWithRedirect(p)}catch(x){A.err=signErr(x)}}
   else A.err=signErr(e);drawAccount()}};
 const deleteAccount=async()=>{
@@ -788,6 +882,7 @@ const akDraw=()=>{
  $("akL").textContent=one?(akSolo?"Remove answer":"Skip"):"Back";akCount();askBox.scrollTop=0;$("akT").focus({preventScroll:true})};
 const akCount=()=>{const v=akv();$("akR").disabled=!v.length;$("akR").textContent=akStep===1?(akSolo?"Save":"Next"):v.length?"Start studying":"Pick at least one";$("akAll").textContent=v.length===N?"Clear all":"Select all"};
 const ask=(solo=false)=>{akSolo=solo;akStep=1;akFaith=S.faith||"";akPick=Array.isArray(S.pick)?[...S.pick]:[];askBox.showModal();akDraw()};
+const maybeAsk=()=>{if(A.user&&remote&&!S.askAt&&!document.querySelector("dialog[open]")&&!L.classList.contains("on"))ask()};
 const setFaith=f=>{if(f!==(S.faith||"")){S.faith=f;S.faithAt=Date.now()}};
 askBox.addEventListener("change",akCount);
 $("akAll").onclick=()=>{akPick=akv().length===N?[]:[...ORDER];askBox.querySelectorAll("input").forEach(x=>x.checked=akPick.includes(x.value));akCount()};
@@ -796,7 +891,7 @@ $("akL").onclick=()=>{
  akFaith="";if(akSolo){setFaith("");save();askBox.close();drawAccount()}else{akStep=2;akDraw()}};
 $("akR").onclick=()=>{const v=akv();if(!v.length)return;
  if(akStep===1){akFaith=v[0];if(akSolo){setFaith(akFaith);save();askBox.close();drawAccount()}else{akStep=2;akDraw()}return}
- setFaith(akFaith);S.pick=v;S.pickAt=S.askAt=Date.now();markDay();save();askBox.close();render();drawAccount();$("daily").scrollIntoView()};
+ setFaith(akFaith);S.pick=v;S.pickAt=S.askAt=Date.now();markDay();save();askBox.close();render();drawAccount();goTab("today")};
 const signOut=()=>FBX&&FBX.auth.signOut();
 async function loadBoard(){
  if(!FBX)return;
@@ -819,10 +914,11 @@ function drawBoard(){
 function drawAccount(){
  if(!acct)return;
  if(!FB_CFG){acct.hidden=true;return}
+ $("wErr").textContent=A.err;$("wSign").hidden=!!A.user||(!FBX&&!!A.err);
  acct.hidden=false;
  const u=A.user;
  acct.textContent=u?(A.profile?.name||"Profile"):"Sign in";
- acct.onclick=()=>{if(u)location.hash="profile";else signIn()};
+ acct.onclick=()=>{if(u)goTab("profile");else signIn()};
  if(!u){
   pbody.innerHTML=`<h2>Your profile</h2><p class="lede">Sign in with your Google account to keep your streak on every device, choose a name for the leaderboard, and see your stats.</p>
   <button class="go gbtn" id="pSign" type="button">Sign in with Google</button>${A.err?`<p class="err">${E(A.err)}</p>`:""}
@@ -843,12 +939,22 @@ function drawAccount(){
  $("pFaith").onclick=()=>ask(true);
  $("pDel").onclick=deleteAccount;
 }
+/* ---------- welcome page ---------- */
+const wel=$("welcome"),WKEY="wr-welcome";
+const closeWel=()=>{try{localStorage.setItem(WKEY,"1")}catch(e){}if(wel.open)wel.close()};
+wel.addEventListener("cancel",()=>closeWel());
+$("wGo").onclick=()=>{closeWel();goTab("today");maybeAsk()};
+$("wSign").onclick=()=>{try{localStorage.setItem(WKEY,"1")}catch(e){}signIn()};
+$("wAgain").onclick=()=>{wel.showModal();wel.scrollTop=0};
+addEventListener("tabshow",e=>{if(e.detail==="leaders")loadBoard()});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{A.board=b.dataset.b;A.rows=null;drawBoard();loadBoard()});
 onRender=()=>{if(A.user&&pbody&&!pbody.contains(document.activeElement))drawAccount()};
-if(!IN_CLAUDE&&FB_CFG){startFirebase();drawAccount();drawBoard()}
-else{document.querySelectorAll(".acct-only").forEach(x=>x.hidden=true);if(acct)acct.hidden=true}
+if(!IN_CLAUDE&&FB_CFG){$("wSign").disabled=true;$("wSign").textContent="Loading Google sign in";startFirebase();drawAccount();drawBoard()}
+else{document.querySelectorAll(".acct-only,#tabbar [data-t=leaders],#tabbar [data-t=profile]").forEach(x=>x.hidden=true);if(acct)acct.hidden=true}
 
 render();
+dispatchEvent(new Event("appready"));
+{let seen=false;try{seen=!!localStorage.getItem(WKEY)}catch(e){}if(!seen)wel.showModal()}
 }
 </script>
 <script>
