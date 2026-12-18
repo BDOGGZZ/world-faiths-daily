@@ -1,0 +1,5 @@
+<resources>
+  <string name="app_name">Religion Daily</string>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://bdoggzz.github.io\"}}]</string>
+  <color name="lapis">#1F3D99</color>
+</resources>

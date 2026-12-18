@@ -1,2 +1,6 @@
 .DS_Store
 *.zip
+*.keystore
+*.jks
+android/.gradle
+android/**/build

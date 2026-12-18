@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World religions and scriptures</title>
 <meta name="claude:search" content="An illustrated guide and daily reading app for ten major world religions: Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, the Bahá'í Faith, Jainism and Shinto. Each day you read one short part of each faith's scripture, answer a fill in the missing word question, earn XP and keep a streak, like a language learning app. Also covers core beliefs, holy books, a followers chart and a timeline on a lapis blue page.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3d99">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="firebase-config.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -277,7 +281,7 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 <header class="band" style="padding-block:14px">
  <div class="wrap">
   <b>World faiths and their scriptures</b>
-  <div><nav aria-label="Page sections"><a href="#daily">Daily reading</a><a class="acct-only" href="#leaderboard">Leaderboard</a><a href="#overview">Overview</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
+  <div><nav aria-label="Page sections"><a href="#daily">Daily reading</a><a class="acct-only" href="#leaderboard">Leaderboard</a><a href="#overview">Overview</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav><button class="acctb" id="inst" type="button" hidden>Install app</button><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
  </div>
 </header>
 
@@ -359,6 +363,7 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
   <p>Follower counts are rounded estimates drawn from Pew Research Center figures for 2020 and the World Religion Database. Counts for smaller faiths, and for traditions people practise alongside others, vary widely between sources.</p>
   <p>Lists of the "top ten" religions differ. Some also include Confucianism, Zoroastrianism or Chinese folk religion. Each faith holds many schools and views; these summaries describe widely shared beliefs and are written to inform, not to rank or judge any tradition.</p>
   <p>Verses are quoted from common English translations, which differ in wording.</p>
+  <p><a href="privacy.html">Privacy policy and account deletion</a></p>
  </div>
 </footer>
 
@@ -694,6 +699,19 @@ const signIn=async()=>{if(!FBX)return;A.err="";const p=new firebase.auth.GoogleA
  try{await FBX.auth.signInWithPopup(p)}catch(e){
   if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-environment"){try{await FBX.auth.signInWithRedirect(p)}catch(x){A.err=signErr(x)}}
   else A.err=signErr(e);drawAccount()}};
+const deleteAccount=async()=>{
+ const u=A.user,msg=t=>{const m=$("delMsg");if(m)m.textContent=t};if(!u)return;
+ if(!confirm("Delete your account? This permanently erases your streak, XP, reading progress and leaderboard entry. It cannot be undone."))return;
+ msg("Confirm your Google account to finish deleting.");
+ const keep=remote;
+ try{
+  await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+  remote=null;
+  await FBX.db.collection("profiles").doc(u.uid).delete();
+  await FBX.db.collection("progress").doc(u.uid).delete();
+  await u.delete();
+  S={v:1,pos:{},today:null,days:{},xp:0};rollover();saveLocal();render();alert("Your account and its data were deleted.");
+ }catch(e){remote=keep;msg("Your account could not be fully deleted. Please try again.")}};
 const signOut=()=>FBX&&FBX.auth.signOut();
 async function loadBoard(){
  if(!FBX)return;
@@ -729,12 +747,14 @@ function drawAccount(){
  pbody.innerHTML=`<h2>${E(A.profile?.name||"Your profile")}</h2><p class="lede">Reading since ${E(since)}. Signed in with Google.</p>
  <div class="stats six"><div class="stat"><b>${p.streak}</b><span>current streak</span></div><div class="stat"><b>${p.longest}</b><span>longest streak</span></div><div class="stat"><b>${p.xp.toLocaleString("en-US")}</b><span>total XP</span></div><div class="stat"><b>${p.parts.toLocaleString("en-US")}</b><span>parts read</span></div><div class="stat"><b>${p.days}</b><span>full days</span></div><div class="stat"><b>${S.today.done.length} of ${N}</b><span>read today</span></div></div>
  <form id="nameF" class="nameF"><label for="pname">Name on the leaderboard</label><div><input id="pname" maxlength="24" autocomplete="nickname" value="${E(A.profile?.name||"")}"><button class="go" type="submit">Save name</button></div><p class="save" id="nameMsg" aria-live="polite">2 to 24 characters. Please keep it friendly.</p></form>
- <button class="out" id="pOut" type="button">Sign out</button>`;
+ <button class="out" id="pOut" type="button">Sign out</button> <button class="out" id="pDel" type="button">Delete account</button>
+ <p class="save" id="delMsg" aria-live="polite"></p><p class="save"><a href="privacy.html">Privacy policy</a></p>`;
  $("nameF").onsubmit=async e=>{e.preventDefault();const v=cleanName($("pname").value);
   if(v.length<2){$("nameMsg").textContent="Please use at least 2 characters.";return}
   try{await FBX.db.collection("profiles").doc(A.user.uid).set({name:v,...myProfile(),name:v},{merge:true});A.profile={...A.profile,name:v};$("nameMsg").textContent="Saved.";acct.textContent=v;loadBoard()}
   catch(x){$("nameMsg").textContent="Could not save right now. Try again."}};
  $("pOut").onclick=signOut;
+ $("pDel").onclick=deleteAccount;
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{A.board=b.dataset.b;A.rows=null;drawBoard();loadBoard()});
 onRender=()=>{if(A.user&&pbody&&!pbody.contains(document.activeElement))drawAccount()};
@@ -743,6 +763,13 @@ else{document.querySelectorAll(".acct-only").forEach(x=>x.hidden=true);if(acct)a
 
 render();
 }
+</script>
+<script>
+if("serviceWorker" in navigator&&!(window.claude&&window.claude.use))navigator.serviceWorker.register("sw.js").catch(()=>{});
+{let ev=null;const b=document.getElementById("inst");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
+addEventListener("appinstalled",()=>{b.hidden=true});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true}}
 </script>
 </body>
 </html>
