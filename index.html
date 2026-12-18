@@ -230,16 +230,17 @@ footer p{margin:0}
 header .acctb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .getapp{width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:var(--bg);color:var(--ink)}.pickb{width:100%;margin-top:18px}
 .pick{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding-bottom:0}.pick .out{margin-top:8px}
-#pkList{display:grid;gap:8px;margin-top:14px}
-#pkList label{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--rule);border-radius:14px;cursor:pointer}
-#pkList label:has(:checked){border-color:var(--teal);background:var(--tint)}#pkList label:focus-within{outline:3px solid var(--lapis);outline-offset:1px}
-#pkList input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin:0}
-#pkList i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lapis);color:#fff;--hole:var(--lapis);padding:8px}#pkList svg{display:block;width:100%;height:100%}
-#pkList b,#pkList small{display:block;line-height:1.25}#pkList small{color:var(--soft);font-size:14px}
+.pkl{display:grid;gap:8px;margin-top:14px}
+.pkl label{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--rule);border-radius:14px;cursor:pointer}
+.pkl label:has(:checked){border-color:var(--teal);background:var(--tint)}.pkl label:focus-within{outline:3px solid var(--lapis);outline-offset:1px}
+.pkl input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin:0}
+.pkl i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lapis);color:#fff;--hole:var(--lapis);padding:8px}.pkl svg{display:block;width:100%;height:100%}
+.pkl b,.pkl small{display:block;line-height:1.25}.pkl small{color:var(--soft);font-size:14px}
 .goto{margin-left:8px;border:0;background:none;padding:8px 6px;font:700 14px "Source Sans 3",system-ui,sans-serif;color:light-dark(#1f3d99,#9fb6ff);text-decoration:underline;cursor:pointer}
 .gof{display:grid;gap:12px;margin-top:16px}.gof label[hidden]{display:none}.gof span{display:block;font-weight:700;margin-bottom:4px}
 .gof select{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:17px "Source Sans 3",system-ui,sans-serif}
 #goD{padding-bottom:0}
+#akT{outline:none}#akS:empty{display:none}
 .pkf{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;background:var(--bg);padding:14px 0 20px;margin-top:10px}.pkf .out{margin:0;min-height:58px;flex:none}.pkf .go{margin:0}.pkf .go[disabled]{background:var(--soft);box-shadow:none}
 .getapp::backdrop{background:rgba(5,10,30,.6)}.getapp h2{font-size:28px}.getapp ol{padding-left:1.3em}.getapp li{margin-bottom:8px}
 #acct:not([hidden]){margin-left:8px}
@@ -479,7 +480,8 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 </div></section>`).join("");
 }
 </script>
-<dialog class="getapp pick" id="pickD" aria-labelledby="pkT"><h2 id="pkT">Choose your books</h2><p class="save">Your place in every book is kept, so you can change this any time.</p><button class="out" id="pkAll" type="button">Select all</button><div id="pkList"></div><div class="pkf"><button class="out" id="pkX" type="button">Cancel</button><button class="go" id="pkSave" type="button">Save</button></div></dialog>
+<dialog class="getapp pick" id="askD" aria-labelledby="akT"><p class="save" id="akS"></p><h2 id="akT" tabindex="-1"></h2><p class="save" id="akP"></p><button class="out" id="akAll" type="button">Select all</button><div class="pkl" id="akList"></div><div class="pkf"><button class="out" id="akL" type="button"></button><button class="go" id="akR" type="button"></button></div></dialog>
+<dialog class="getapp pick" id="pickD" aria-labelledby="pkT"><h2 id="pkT">Choose your books</h2><p class="save">Your place in every book is kept, so you can change this any time.</p><button class="out" id="pkAll" type="button">Select all</button><div class="pkl" id="pkList"></div><div class="pkf"><button class="out" id="pkX" type="button">Cancel</button><button class="go" id="pkSave" type="button">Save</button></div></dialog>
 <dialog class="getapp" id="goD" aria-labelledby="goT"><h2 id="goT"></h2><div class="gof"><label><span id="goAl">Book</span><select id="goA"></select></label><label id="goBw"><span>Chapter</span><select id="goB"></select></label></div><p class="save" id="goN"></p><div class="pkf"><button class="out" id="goX" type="button">Cancel</button><button class="go" id="goS" type="button">Read from here</button></div></dialog>
 <dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
 <div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Daily reading">
@@ -524,6 +526,8 @@ const merge=(a,b)=>{
  a=mig(a);b=mig(b);
  const o={v:1,bv:2,pos:{},jump:{},read:Math.max(a.read||0,b.read||0),days:{...a.days},xp:Math.max(a.xp||0,b.xp||0),today:null};
  const pk=(a.pickAt||0)>=(b.pickAt||0)?a:b;if(Array.isArray(pk.pick)){o.pick=pk.pick;o.pickAt=pk.pickAt||0}
+ const fa=(a.faithAt||0)>=(b.faithAt||0)?a:b;if(fa.faithAt){o.faith=fa.faith||"";o.faithAt=fa.faithAt}
+ if(a.askAt||b.askAt)o.askAt=Math.max(a.askAt||0,b.askAt||0);
  /* the furthest place wins, unless one side moved to a new place more recently */
  ORDER.forEach(f=>{const ja=a.jump?.[f]||0,jb=b.jump?.[f]||0,pa=a.pos?.[f]||0,pb=b.pos?.[f]||0;
   o.pos[f]=ja>jb?pa:jb>ja?pb:Math.max(pa,pb);if(ja||jb)o.jump[f]=Math.max(ja,jb)});
@@ -541,7 +545,9 @@ let ref=null,live=false,busy=false,again=false,onRender=()=>{};
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 const FB_CFG=window.FIREBASE_CONFIG||null;
 const note=t=>{$("save").textContent=t};
-const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* a reader's own faith stays in their private account record: not on the device, not on the public profile */
+const noFaith=()=>{delete S.faith;delete S.faithAt;delete S.askAt};
+const saveLocal=()=>{try{const{faith,faithAt,askAt,...x}=S;localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}};
 /* remote is {save(state)} once an account is connected */
 let remote=null;
 const push=async()=>{if(!remote)return;if(busy){again=true;return}busy=true;
@@ -733,7 +739,7 @@ async function startFirebase(){
  }catch(e){A.err="Accounts could not load. Check your connection and refresh.";drawAccount();return}
  FBX.auth.getRedirectResult().catch(e=>{A.err=signErr(e);drawAccount()});
  FBX.auth.onAuthStateChanged(async u=>{
-  A.user=u;A.profile=null;remote=null;
+  A.user=u;A.profile=null;remote=null;noFaith();if($("askD").open)$("askD").close();
   if(!u){note("Saved on this device. Sign in with Google to keep your streak on every device.");drawAccount();loadBoard();return}
   note("Loading your account");drawAccount();
   const pRef=FBX.db.collection("progress").doc(u.uid),prRef=FBX.db.collection("profiles").doc(u.uid);
@@ -746,6 +752,7 @@ async function startFirebase(){
    S=rd?merge(S,rd):S;rollover();saveLocal();
    remote={save:async s=>{await pRef.set(s);const p={...myProfile(),since:A.profile.since||Date.now()};await prRef.set(p,{merge:true});A.profile={...A.profile,...p}},okMsg:"Progress saved to your account, so it follows you to any device."};
    render();await push();loadBoard();
+   if(!S.askAt&&A.user===u&&!document.querySelector("dialog[open]")&&!L.classList.contains("on"))ask();
   }catch(e){note("Saved on this device. Your account could not be reached just now.")}
   drawAccount();
  });
@@ -772,6 +779,30 @@ const deleteAccount=async()=>{
   await u.delete();
   S=fresh();rollover();saveLocal();render();alert("Your account and its data were deleted.");
  }catch(e){remote=keep;msg("Your account could not be fully deleted. Please try again.")}};
+/* ---------- two questions after signing up ---------- */
+const FAITHS=[...ORDER.map(f=>[f,NAME[f]]),["atheist","Atheist"],["agnostic","Agnostic"]];
+const faithName=()=>(FAITHS.find(x=>x[0]===S.faith)||["",""])[1];
+const askBox=$("askD"),akv=()=>[...askBox.querySelectorAll("input:checked")].map(x=>x.value);
+let akStep=1,akSolo=false,akFaith="",akPick=[];
+const akDraw=()=>{
+ const one=akStep===1;
+ $("akS").textContent=akSolo?"":`Question ${akStep} of 2`;
+ $("akT").textContent=one?"Which faith are you?":"Which faith would you like to study?";
+ $("akP").textContent=one?"You can skip this. Other readers never see your answer.":"Pick one or more. You can change this any time.";
+ $("akAll").hidden=one;
+ $("akList").innerHTML=(one?FAITHS:FAITHS.slice(0,N)).map(([f,n])=>`<label><input type="${one?"radio":"checkbox"}" name="ak" value="${f}"${(one?akFaith===f:akPick.includes(f))?" checked":""}>${M[f]?`<i>${icon(f)}</i>`:""}<span><b>${E(n)}</b>${one?"":`<small>${E(M[f].src)}</small>`}</span></label>`).join("");
+ $("akL").textContent=one?(akSolo?"Remove answer":"Skip"):"Back";akCount();askBox.scrollTop=0;$("akT").focus({preventScroll:true})};
+const akCount=()=>{const v=akv();$("akR").disabled=!v.length;$("akR").textContent=akStep===1?(akSolo?"Save":"Next"):v.length?"Start studying":"Pick at least one";$("akAll").textContent=v.length===N?"Clear all":"Select all"};
+const ask=(solo=false)=>{akSolo=solo;akStep=1;akFaith=S.faith||"";akPick=Array.isArray(S.pick)?[...S.pick]:[];askBox.showModal();akDraw()};
+const setFaith=f=>{if(f!==(S.faith||"")){S.faith=f;S.faithAt=Date.now()}};
+askBox.addEventListener("change",akCount);
+$("akAll").onclick=()=>{akPick=akv().length===N?[]:[...ORDER];askBox.querySelectorAll("input").forEach(x=>x.checked=akPick.includes(x.value));akCount()};
+$("akL").onclick=()=>{
+ if(akStep===2){akPick=akv();akStep=1;akDraw();return}
+ akFaith="";if(akSolo){setFaith("");save();askBox.close();drawAccount()}else{akStep=2;akDraw()}};
+$("akR").onclick=()=>{const v=akv();if(!v.length)return;
+ if(akStep===1){akFaith=v[0];if(akSolo){setFaith(akFaith);save();askBox.close();drawAccount()}else{akStep=2;akDraw()}return}
+ setFaith(akFaith);S.pick=v;S.pickAt=S.askAt=Date.now();markDay();save();askBox.close();render();drawAccount();$("daily").scrollIntoView()};
 const signOut=()=>FBX&&FBX.auth.signOut();
 async function loadBoard(){
  if(!FBX)return;
@@ -807,6 +838,7 @@ function drawAccount(){
  pbody.innerHTML=`<h2>${E(A.profile?.name||"Your profile")}</h2><p class="lede">Reading since ${E(since)}. Signed in with Google.</p>
  <div class="stats six"><div class="stat"><b>${p.streak}</b><span>current streak</span></div><div class="stat"><b>${p.longest}</b><span>longest streak</span></div><div class="stat"><b>${p.xp.toLocaleString("en-US")}</b><span>total XP</span></div><div class="stat"><b>${p.parts.toLocaleString("en-US")}</b><span>parts read</span></div><div class="stat"><b>${p.days}</b><span>full days</span></div><div class="stat"><b>${doneN()} of ${goal()}</b><span>read today</span></div></div>
  <form id="nameF" class="nameF"><label for="pname">Name on the leaderboard</label><div><input id="pname" maxlength="24" autocomplete="nickname" value="${E(A.profile?.name||"")}"><button class="go" type="submit">Save name</button></div><p class="save" id="nameMsg" aria-live="polite">2 to 24 characters. Please keep it friendly.</p></form>
+ <p class="lede" style="margin:20px 0 0">Your faith: <b>${E(faithName()||"not answered")}</b> <button class="goto" id="pFaith" type="button">Change</button></p><p class="save" style="margin-top:0">Other readers never see this.</p>
  <button class="out" id="pOut" type="button">Sign out</button> <button class="out" id="pDel" type="button">Delete account</button>
  <p class="save" id="delMsg" aria-live="polite"></p><p class="save"><a href="privacy.html">Privacy policy</a></p>`;
  $("nameF").onsubmit=async e=>{e.preventDefault();const v=cleanName($("pname").value);
@@ -814,6 +846,7 @@ function drawAccount(){
   try{await FBX.db.collection("profiles").doc(A.user.uid).set({name:v,...myProfile(),name:v},{merge:true});A.profile={...A.profile,name:v};$("nameMsg").textContent="Saved.";acct.textContent=v;loadBoard()}
   catch(x){$("nameMsg").textContent="Could not save right now. Try again."}};
  $("pOut").onclick=signOut;
+ $("pFaith").onclick=()=>ask(true);
  $("pDel").onclick=deleteAccount;
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{A.board=b.dataset.b;A.rows=null;drawBoard();loadBoard()});

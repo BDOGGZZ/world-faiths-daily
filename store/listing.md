@@ -37,7 +37,7 @@ No ads. Written to inform, not to rank or promote any faith.
 - **Ads:** No
 - **App access:** Everything works without signing in. Sign in is optional.
 - **Target age:** 13 and over (do not select any age group under 13)
-- **Data collected:** name, email address, user ID, photos (the Google profile photo link), and app activity (reading progress, streak, XP)
+- **Data collected:** name, email address, user ID, photos (the Google profile photo link), and app activity (reading progress, streak, XP), and religious beliefs (optional: the reader can skip the question)
 - **Purpose:** app functionality and account management
 - **Encrypted in transit:** Yes
 - **Can users ask for deletion:** Yes, in the app and at the link above
