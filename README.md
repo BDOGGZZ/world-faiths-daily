@@ -12,6 +12,20 @@ Open `index.html` through any static web server (for example `python3 -m http.se
 
 Outside claude.ai, progress is saved in the browser on that device.
 
+## Accounts, leaderboard and profiles
+
+Readers can sign in with Google to save progress to their account (so it follows them to any device), appear on the public leaderboard, and see their profile. This uses a free Firebase project. Until `firebase-config.js` holds a config, the account features stay hidden and progress is saved on the device only.
+
+To turn accounts on:
+
+1. Go to console.firebase.google.com and create a project (Google Analytics is not needed).
+2. In Project settings, under Your apps, add a Web app. Copy the `firebaseConfig` object it shows and paste it into `firebase-config.js` in place of `null`. These values are not secret; they only identify the project.
+3. In Build, Authentication, click Get started, then turn on the Google sign in provider.
+4. In Authentication, Settings, Authorized domains, add `bdoggzz.github.io`.
+5. In Build, Firestore Database, create a database (production mode, any location). On its Rules tab, paste the contents of `firestore.rules` and publish.
+
+Leaderboard numbers are written by each reader's own browser, so they are for fun rather than proof.
+
 ## Texts and translations
 
 | Faith | Text | Translation |

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World religions and scriptures</title>
 <meta name="claude:search" content="An illustrated guide and daily reading app for ten major world religions: Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, the Bahá'í Faith, Jainism and Shinto. Each day you read one short part of each faith's scripture, answer a fill in the missing word question, earn XP and keep a streak, like a language learning app. Also covers core beliefs, holy books, a followers chart and a timeline on a lapis blue page.">
+<script src="firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -221,6 +222,38 @@ footer p{margin:0}
 .done-screen p{color:var(--soft);font-size:18px}
 .done-screen .stats{max-width:520px;margin:22px auto 0;text-align:left}
 @media(prefers-reduced-motion:reduce){.bar10 span{transition:none}}
+/* accounts */
+header .acctb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .acctb:hover{background:#fff;color:#1f3d99}
+header .acctb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header .wrap>div{display:flex;align-items:center;gap:18px}
+.lead .wrap,.prof .wrap{max-width:900px}
+.lead h2,.prof h2{font-size:clamp(30px,4vw,44px)}
+.tabs{display:inline-flex;border:2px solid var(--rule);border-radius:12px;overflow:hidden;margin:4px 0 18px}
+.tabs button{min-height:44px;padding:0 20px;border:0;background:var(--bg);color:var(--ink);font:700 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--lapis);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.board{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.board li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--rule);font-size:17px}
+.board .rk{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--soft)}
+.board li:nth-child(1) .rk{color:var(--red)}
+.board b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .v{font-weight:700;color:var(--teal);white-space:nowrap}
+.board li.me{background:var(--tint)}
+.board li.empty{display:block;color:var(--soft);padding:18px 6px}
+.prof{background:var(--tint)}
+.stats.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+.nameF{margin-top:24px}
+.nameF label{display:block;font-weight:700;margin-bottom:6px}
+.nameF>div{display:flex;gap:10px;flex-wrap:wrap}
+.nameF input{flex:1 1 220px;min-height:52px;font:16px "Source Sans 3",system-ui,sans-serif;padding:0 14px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink)}
+.nameF input:focus{outline:none;border-color:var(--lapis)}
+.nameF .go{width:auto;margin:0;padding:0 24px;font-size:17px}
+.gbtn{max-width:360px}
+.out{margin-top:22px;min-height:44px;padding:0 18px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.out:focus-visible{outline:3px solid var(--lapis)}
+.err{color:var(--red);font-weight:700;margin-top:10px}
+@media(max-width:600px){.stats.six{grid-template-columns:repeat(2,minmax(0,1fr))}header .acctb{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -244,7 +277,7 @@ footer p{margin:0}
 <header class="band" style="padding-block:14px">
  <div class="wrap">
   <b>World faiths and their scriptures</b>
-  <nav aria-label="Page sections"><a href="#daily">Daily reading</a><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav>
+  <div><nav aria-label="Page sections"><a href="#daily">Daily reading</a><a class="acct-only" href="#leaderboard">Leaderboard</a><a href="#overview">Overview</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
  </div>
 </header>
 
@@ -284,6 +317,19 @@ footer p{margin:0}
    <ol class="path" id="path" aria-label="Today's readings"></ol>
   </div>
  </div>
+</section>
+
+<section class="lead band acct-only" id="leaderboard">
+ <div class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="lede">Readers with the longest streaks going right now, and the most XP of all time. Sign in to join.</p>
+  <div class="tabs" role="group" aria-label="Sort the leaderboard"><button type="button" data-b="streak" aria-pressed="true">Streak</button><button type="button" data-b="xp" aria-pressed="false">XP</button></div>
+  <ol class="board" id="board"></ol>
+ </div>
+</section>
+
+<section class="prof band acct-only" id="profile">
+ <div class="wrap" id="profileBody"></div>
 </section>
 
 <nav class="jump band" style="padding-block:0" aria-label="Jump to a religion"><div class="wrap scroll" id="jump"></div></nav>
@@ -449,32 +495,40 @@ const merge=(a,b)=>{
  return o};
 
 /* ---------- saving ---------- */
-let ref=null,live=false,busy=false,again=false;
+let ref=null,live=false,busy=false,again=false,onRender=()=>{};
+const IN_CLAUDE=!!(window.claude&&window.claude.use);
+const FB_CFG=window.FIREBASE_CONFIG||null;
 const note=t=>{$("save").textContent=t};
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const push=async()=>{if(!ref||!live)return;if(busy){again=true;return}busy=true;
- try{await ref.set(JSON.parse(JSON.stringify(S)));note("Progress saved to your account, so it follows you to any device.")}
+/* remote is {save(state)} once an account is connected */
+let remote=null;
+const push=async()=>{if(!remote)return;if(busy){again=true;return}busy=true;
+ try{await remote.save(JSON.parse(JSON.stringify(S)));note(remote.okMsg)}
  catch(e){note("Saved on this device. Your account could not be reached just now.")}
  busy=false;if(again){again=false;push()}};
 const save=()=>{saveLocal();push()};
+const longest=()=>{const ds=Object.keys(S.days).filter(d=>S.days[d]>=N).sort();let best=0,run=0,prev=null;
+ for(const d of ds){const t=new Date(d+"T12:00:00");run=(prev&&Math.round((t-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=t}return best};
+if(IN_CLAUDE){
 (async()=>{
  const t=setTimeout(()=>{if(!live)note("Saved on this device. Sign in to claude.ai to keep your streak on every device.")},10000);
  try{
-  const[db,user]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
+  const[db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
   if(!db||!user){clearTimeout(t);note("Saved on this device. Sign in to claude.ai to keep your streak on every device.");return}
   const id=await user.id();if(!id)throw 0;
   ref=db.doc("data/users/"+id+"/progress");
   ref.onSnapshot(snap=>{
    if(snap.metadata?.fromCache&&!live){if(snap.exists){S=merge(S,snap.data());rollover();render()}return}
    const first=!live;live=true;clearTimeout(t);
-   const remote=snap.exists?snap.data():null;
-   const m=remote?merge(S,remote):S;
-   const changed=JSON.stringify(m)!==JSON.stringify(remote);
+   const rd=snap.exists?snap.data():null;
+   const m=rd?merge(S,rd):S;
+   const changed=JSON.stringify(m)!==JSON.stringify(rd);
    S=m;rollover();saveLocal();render();
-   if(first){note("Progress saved to your account, so it follows you to any device.");if(changed&&(remote||S.xp>0))push()}
+   if(first){remote={save:s=>ref.set(s),okMsg:"Progress saved to your account, so it follows you to any device."};note(remote.okMsg);if(changed&&(rd||S.xp>0))push()}
   },()=>{clearTimeout(t);note("Saved on this device. Your account could not be reached just now.")});
  }catch(e){clearTimeout(t);note("Saved on this device. Your account could not be reached just now.")}
 })();
+}else if(!FB_CFG){note("Saved on this device.")}
 
 /* ---------- readings ---------- */
 const cache={};
@@ -509,6 +563,7 @@ const quiz=(item,seed)=>{
 /* ---------- daily panel ---------- */
 const streak=()=>{let n=0;const d=new Date();if((S.days[day(d)]||0)<N)d.setDate(d.getDate()-1);while((S.days[day(d)]||0)>=N){n++;d.setDate(d.getDate()-1)}return n};
 const render=()=>{
+ setTimeout(()=>onRender(),0);
  rollover();
  const done=S.today.done.length,st=streak();
  $("streak").textContent=st;$("st-streak").classList.toggle("off",st===0);
@@ -595,6 +650,97 @@ $("heroGo").addEventListener("click",()=>open());
 $("path").addEventListener("click",e=>{const b=e.target.closest(".node");if(b)open(b.dataset.f)});
 addEventListener("focus",()=>{if(S.today.d!==day()){rollover();render()}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.today.d!==day()){rollover();render()}});
+/* ---------- accounts (Firebase, on the public site) ---------- */
+const A={user:null,profile:null,board:"streak",rows:null,err:""};
+const acct=$("acct"),board=$("board"),pbody=$("profileBody");
+const SDK="https://cdn.jsdelivr.net/npm/firebase@10.12.2/";
+const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let FBX=null;
+const curStreak=p=>{if(!p)return 0;const t=day(),y=new Date();y.setDate(y.getDate()-1);return(p.lastFull===t||p.lastFull===day(y))?(p.streak|0):0};
+const myProfile=()=>{const full=Object.keys(S.days).filter(d=>S.days[d]>=N).sort();
+ return{name:A.profile?.name||"",xp:S.xp|0,streak:streak(),longest:longest(),lastFull:full[full.length-1]||"",parts:ORDER.reduce((a,f)=>a+(S.pos[f]||0),0),days:full.length,updated:Date.now()}};
+const cleanName=v=>String(v||"").replace(/\s+/g," ").trim().slice(0,24);
+async function startFirebase(){
+ try{
+  if(!window.firebase){await load(SDK+"firebase-app-compat.js");await Promise.all([load(SDK+"firebase-auth-compat.js"),load(SDK+"firebase-firestore-compat.js")])}
+  const app=firebase.apps.length?firebase.app():firebase.initializeApp(FB_CFG);
+  FBX={auth:firebase.auth(),db:firebase.firestore()};
+ }catch(e){A.err="Accounts could not load. Check your connection and refresh.";drawAccount();return}
+ FBX.auth.getRedirectResult().catch(e=>{A.err=signErr(e);drawAccount()});
+ FBX.auth.onAuthStateChanged(async u=>{
+  A.user=u;A.profile=null;remote=null;
+  if(!u){note("Saved on this device. Sign in with Google to keep your streak on every device.");drawAccount();loadBoard();return}
+  note("Loading your account");drawAccount();
+  const pRef=FBX.db.collection("progress").doc(u.uid),prRef=FBX.db.collection("profiles").doc(u.uid);
+  try{
+   const[ps,pr]=await Promise.all([pRef.get(),prRef.get()]);
+   if(A.user!==u)return;
+   A.profile=pr.exists?pr.data():null;
+   if(!A.profile||!A.profile.name)A.profile={...(A.profile||{}),name:cleanName((u.displayName||"Reader").split(" ")[0]),since:Date.now()};
+   const rd=ps.exists?ps.data():null;
+   S=rd?merge(S,rd):S;rollover();saveLocal();
+   remote={save:async s=>{await pRef.set(s);const p={...myProfile(),since:A.profile.since||Date.now()};await prRef.set(p,{merge:true});A.profile={...A.profile,...p}},okMsg:"Progress saved to your account, so it follows you to any device."};
+   render();await push();loadBoard();
+  }catch(e){note("Saved on this device. Your account could not be reached just now.")}
+  drawAccount();
+ });
+}
+const signErr=e=>{const c=e&&e.code||"";
+ if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return"";
+ if(c==="auth/unauthorized-domain")return"Sign in is not set up for this web address yet. Add it under Authentication, Settings, Authorized domains in Firebase.";
+ if(c==="auth/network-request-failed")return"No connection. Check your internet and try again.";
+ return"Sign in did not work. Please try again."};
+const signIn=async()=>{if(!FBX)return;A.err="";const p=new firebase.auth.GoogleAuthProvider();
+ try{await FBX.auth.signInWithPopup(p)}catch(e){
+  if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-environment"){try{await FBX.auth.signInWithRedirect(p)}catch(x){A.err=signErr(x)}}
+  else A.err=signErr(e);drawAccount()}};
+const signOut=()=>FBX&&FBX.auth.signOut();
+async function loadBoard(){
+ if(!FBX)return;
+ try{const q=await FBX.db.collection("profiles").orderBy(A.board==="xp"?"xp":"streak","desc").limit(50).get();
+  let rows=q.docs.map(d=>({id:d.id,...d.data()}));
+  if(A.board==="streak")rows=rows.map(r=>({...r,cur:curStreak(r)})).filter(r=>r.cur>0).sort((a,b)=>b.cur-a.cur||b.xp-a.xp);
+  A.rows=rows.slice(0,20);
+ }catch(e){A.rows=[];A.boardErr=true}
+ drawBoard();
+}
+function drawBoard(){
+ if(!board)return;
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.b===A.board)));
+ if(!FBX){board.innerHTML="";return}
+ if(A.rows===null){board.innerHTML=`<li class="empty">Loading the leaderboard</li>`;return}
+ if(!A.rows.length){board.innerHTML=`<li class="empty">${A.boardErr?"The leaderboard could not load. Try again later.":A.board==="streak"?"No one has a streak going right now. Finish today's reading to take first place.":"No readers yet. Sign in and finish a reading to take first place."}</li>`;return}
+ const me=A.user&&A.user.uid;
+ board.innerHTML=A.rows.map((r,i)=>`<li class="${r.id===me?"me":""}"><span class="rk">${i+1}</span><b>${E(cleanName(r.name)||"Reader")}${r.id===me?" (you)":""}</b><span class="v">${A.board==="xp"?(r.xp|0).toLocaleString("en-US")+" XP":(r.cur|0)+" day"+((r.cur|0)===1?"":"s")}</span></li>`).join("");
+}
+function drawAccount(){
+ if(!acct)return;
+ if(!FB_CFG){acct.hidden=true;return}
+ acct.hidden=false;
+ const u=A.user;
+ acct.textContent=u?(A.profile?.name||"Profile"):"Sign in";
+ acct.onclick=()=>{if(u)location.hash="profile";else signIn()};
+ if(!u){
+  pbody.innerHTML=`<h2>Your profile</h2><p class="lede">Sign in with your Google account to keep your streak on every device, choose a name for the leaderboard, and see your stats.</p>
+  <button class="go gbtn" id="pSign" type="button">Sign in with Google</button>${A.err?`<p class="err">${E(A.err)}</p>`:""}
+  <p class="save">Only the name you choose, your streak and your XP are shown to other people. Your Google email and photo are never shown.</p>`;
+  $("pSign").onclick=signIn;return}
+ const p=myProfile(),since=A.profile?.since?new Date(A.profile.since).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}):"today";
+ pbody.innerHTML=`<h2>${E(A.profile?.name||"Your profile")}</h2><p class="lede">Reading since ${E(since)}. Signed in with Google.</p>
+ <div class="stats six"><div class="stat"><b>${p.streak}</b><span>current streak</span></div><div class="stat"><b>${p.longest}</b><span>longest streak</span></div><div class="stat"><b>${p.xp.toLocaleString("en-US")}</b><span>total XP</span></div><div class="stat"><b>${p.parts.toLocaleString("en-US")}</b><span>parts read</span></div><div class="stat"><b>${p.days}</b><span>full days</span></div><div class="stat"><b>${S.today.done.length} of ${N}</b><span>read today</span></div></div>
+ <form id="nameF" class="nameF"><label for="pname">Name on the leaderboard</label><div><input id="pname" maxlength="24" autocomplete="nickname" value="${E(A.profile?.name||"")}"><button class="go" type="submit">Save name</button></div><p class="save" id="nameMsg" aria-live="polite">2 to 24 characters. Please keep it friendly.</p></form>
+ <button class="out" id="pOut" type="button">Sign out</button>`;
+ $("nameF").onsubmit=async e=>{e.preventDefault();const v=cleanName($("pname").value);
+  if(v.length<2){$("nameMsg").textContent="Please use at least 2 characters.";return}
+  try{await FBX.db.collection("profiles").doc(A.user.uid).set({name:v,...myProfile(),name:v},{merge:true});A.profile={...A.profile,name:v};$("nameMsg").textContent="Saved.";acct.textContent=v;loadBoard()}
+  catch(x){$("nameMsg").textContent="Could not save right now. Try again."}};
+ $("pOut").onclick=signOut;
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{A.board=b.dataset.b;A.rows=null;drawBoard();loadBoard()});
+onRender=()=>{if(A.user&&pbody&&!pbody.contains(document.activeElement))drawAccount()};
+if(!IN_CLAUDE&&FB_CFG){startFirebase();drawAccount();drawBoard()}
+else{document.querySelectorAll(".acct-only").forEach(x=>x.hidden=true);if(acct)acct.hidden=true}
+
 render();
 }
 </script>
