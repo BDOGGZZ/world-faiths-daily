@@ -15,3 +15,8 @@ self.addEventListener("fetch",e=>{
  const net=fetch(q).then(r=>put(q,r));
  e.respondWith(caches.match(q).then(r=>{if(r){e.waitUntil(net.catch(()=>{}));return r}return net}));
 });
+/* daily reminders */
+self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(_){}
+ e.waitUntil(self.registration.showNotification(d.title||"Religion Daily",{body:d.body||"Today's reading is ready.",icon:"icons/icon-192.png?v=2",badge:"icons/badge.png",tag:"daily",data:"./#daily"}))});
+self.addEventListener("notificationclick",e=>{e.notification.close();
+ e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(w=>w.length?w[0].focus():self.clients.openWindow("./#daily")))});

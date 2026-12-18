@@ -233,7 +233,7 @@ header .acctb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid
 .goto{margin-left:8px;border:0;background:none;padding:8px 6px;font:700 14px "Source Sans 3",system-ui,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
 .gof{display:grid;gap:12px;margin-top:16px}.gof label[hidden]{display:none}.gof span{display:block;font-weight:700;margin-bottom:4px}
 .gof select{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:17px "Source Sans 3",system-ui,sans-serif}
-#goD{padding-bottom:0}
+#goD,#remD{padding-bottom:0}
 #akT{outline:none}#akS:empty{display:none}
 .pkf{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;background:var(--bg);padding:14px 0 20px;margin-top:10px}.pkf .out{margin:0;min-height:58px;flex:none}.pkf .go{margin:0}.pkf .go[disabled]{background:var(--soft);box-shadow:none}
 .getapp::backdrop{background:rgba(0,0,0,.65)}.getapp h2{font-size:28px}.getapp ol{padding-left:1.3em}.getapp li{margin-bottom:8px}
@@ -333,6 +333,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
    <div class="week" id="week" aria-label="Last seven days"></div>
    <button class="go" id="go" type="button">Start today's reading</button>
    <button class="out pickb" id="toBooks" type="button">Choose your books</button>
+   <button class="out pickb" id="remB" type="button" hidden>Remind me every day</button>
    <p class="save" id="save">Loading your progress</p>
   </div>
   <div>
@@ -535,6 +536,7 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 <dialog class="getapp pick" id="askD" aria-labelledby="akT"><p class="save" id="akS"></p><h2 id="akT" tabindex="-1"></h2><p class="save" id="akP"></p><button class="out" id="akAll" type="button">Select all</button><div class="pkl" id="akList"></div><div class="pkf"><button class="out" id="akL" type="button"></button><button class="go" id="akR" type="button"></button></div></dialog>
 <dialog class="getapp pick" id="pickD" aria-labelledby="pkT"><h2 id="pkT">Choose your books</h2><p class="save">Your place in every book is kept, so you can change this any time.</p><button class="out" id="pkAll" type="button">Select all</button><div class="pkl" id="pkList"></div><div class="pkf"><button class="out" id="pkX" type="button">Cancel</button><button class="go" id="pkSave" type="button">Save</button></div></dialog>
 <dialog class="getapp" id="goD" aria-labelledby="goT"><h2 id="goT"></h2><div class="gof"><label><span id="goAl">Book</span><select id="goA"></select></label><label id="goBw"><span>Chapter</span><select id="goB"></select></label></div><p class="save" id="goN"></p><div class="pkf"><button class="out" id="goX" type="button">Cancel</button><button class="go" id="goS" type="button">Read from here</button></div></dialog>
+<dialog class="getapp" id="remD" aria-labelledby="rmT"><h2 id="rmT">Daily reminder</h2><p class="save" id="rmP"></p><div class="gof" id="rmF"><label><span>Remind me at</span><select id="rmS"></select></label></div><p class="save" id="rmM" aria-live="polite"></p><button class="out" id="rmOff" type="button" hidden>Turn off reminders</button><div class="pkf"><button class="out" id="rmX" type="button">Close</button><button class="go" id="rmGo" type="button"></button></div></dialog>
 <dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
 <script>
 {
@@ -828,7 +830,7 @@ async function startFirebase(){
  FBX.auth.getRedirectResult().catch(e=>{A.err=signErr(e);drawAccount()});
  FBX.auth.onAuthStateChanged(async u=>{
   A.user=u;A.profile=null;remote=null;noFaith();if($("askD").open)$("askD").close();
-  if(!u){note("Saved on this device. Sign in with Google to keep your streak on every device.");drawAccount();loadBoard();return}
+  if(!u){note("Saved on this device. Sign in with Google to keep your streak on every device.");drawAccount();loadBoard();rmCheck();return}
   note("Loading your account");drawAccount();
   const pRef=FBX.db.collection("progress").doc(u.uid),prRef=FBX.db.collection("profiles").doc(u.uid);
   try{
@@ -841,6 +843,7 @@ async function startFirebase(){
    remote={save:async s=>{await pRef.set(s);const p={...myProfile(),since:A.profile.since||Date.now()};await prRef.set(p,{merge:true});A.profile={...A.profile,...p}},okMsg:"Progress saved to your account, so it follows you to any device."};
    render();await push();loadBoard();
    if(A.user===u)maybeAsk();
+   rmCheck();
   }catch(e){note("Saved on this device. Your account could not be reached just now.")}
   drawAccount();
  });
@@ -862,6 +865,7 @@ const deleteAccount=async()=>{
  try{
   await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
   remote=null;
+  if(rmGet())await rmClear().catch(()=>{});
   await FBX.db.collection("profiles").doc(u.uid).delete();
   await FBX.db.collection("progress").doc(u.uid).delete();
   await u.delete();
@@ -892,7 +896,7 @@ $("akL").onclick=()=>{
 $("akR").onclick=()=>{const v=akv();if(!v.length)return;
  if(akStep===1){akFaith=v[0];if(akSolo){setFaith(akFaith);save();askBox.close();drawAccount()}else{akStep=2;akDraw()}return}
  setFaith(akFaith);S.pick=v;S.pickAt=S.askAt=Date.now();markDay();save();askBox.close();render();drawAccount();goTab("today")};
-const signOut=()=>FBX&&FBX.auth.signOut();
+const signOut=async()=>{if(!FBX)return;try{if(rmGet())await rmClear()}catch(e){}return FBX.auth.signOut()};
 async function loadBoard(){
  if(!FBX)return;
  try{const q=await FBX.db.collection("profiles").orderBy(A.board==="xp"?"xp":"streak","desc").limit(50).get();
@@ -939,6 +943,54 @@ function drawAccount(){
  $("pFaith").onclick=()=>ask(true);
  $("pDel").onclick=deleteAccount;
 }
+/* ---------- daily reminders ---------- */
+const RK={"v": "BNaHKrPVOcK5IxfYkvhX9p5uqfFuDW-DFzpXbXSSvXqo4ennmHu_8h7h71noShQTP4ROJme6LQ2u3wSehfGXjcQ", "n": "uwxis30HnARiA4_xxJMvQFKFDPne85bkoCLAxQiRF5WYL56mktLLNWLMxRObSrOWRp2yNtKJ9ZM3djQaE7eKcyudfnHR9_CEEPCvPzsP1DVtHZV1KmFS6M2LXLS_MoHUpth8K1YXCChnsRaCanzzKVsjd5WRwdQ24YPWV1R2jTooHW8dlk7wXlPRXCenDEwJn4qZ_3lAWYAgMhxcjs0cVhjS2-Wv61xg5fwXWIw_5GD7Vkkxn9S2-FvgD2lMTsS_PFiC-CI26VlypbEgoapUQR-XNFrsl0UePGG7-75V-sqdCw5jjKV_u8SMperTd5X0HMZ_bs0iDGYj0cwcbzB5rw", "e": "AQAB"},RKEY="wr-remind",STATE="https://raw.githubusercontent.com/BDOGGZZ/world-faiths-daily/reminder-state/last.json";
+const rmGet=()=>{try{return JSON.parse(localStorage.getItem(RKEY)||"null")}catch(e){return null}};
+const rmPut=v=>{try{v?localStorage.setItem(RKEY,JSON.stringify(v)):localStorage.removeItem(RKEY)}catch(e){}};
+const rmCan=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const rmIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const rmTime=m=>new Date(2000,0,1,Math.floor(m/60),m%60).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const rmOn=()=>{const r=rmGet();return r&&A.user&&r.uid===A.user.uid&&rmCan()&&Notification.permission==="granted"?r:null};
+let rmReady=false;
+const b64=x=>btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const ub64=x=>Uint8Array.from(atob(x.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+/* the device address and time are locked so only the reminder sender can read them */
+const rmSeal=async o=>{const rsa=await crypto.subtle.importKey("jwk",{kty:"RSA",n:RK.n,e:RK.e,alg:"RSA-OAEP-256",ext:true},{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
+ const aes=await crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12));
+ const c=await crypto.subtle.encrypt({name:"AES-GCM",iv},aes,new TextEncoder().encode(JSON.stringify(o)));
+ const k=await crypto.subtle.encrypt({name:"RSA-OAEP"},rsa,await crypto.subtle.exportKey("raw",aes));return[k,iv,c].map(b64).join(".")};
+const rmSave=async min=>{
+ const reg=await navigator.serviceWorker.ready;
+ const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(RK.v)});
+ const old=rmGet(),dev=old&&old.uid===A.user.uid?old.dev:"d"+b64(crypto.getRandomValues(new Uint8Array(6))).replace(/[^A-Za-z0-9]/g,"x");
+ const blob=await rmSeal({uid:A.user.uid,min,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,sub:sub.toJSON()});
+ await FBX.db.collection("profiles").doc(A.user.uid).set({...myProfile(),rem:{[dev]:blob}},{merge:true});
+ rmPut({uid:A.user.uid,dev,min,at:Date.now()});return reg};
+const rmClear=async()=>{const r=rmGet();rmPut(null);
+ if(r&&A.user&&r.uid===A.user.uid)await FBX.db.collection("profiles").doc(r.uid).set({rem:{[r.dev]:firebase.firestore.FieldValue.delete()}},{merge:true});
+ const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()};
+const rmDraw=()=>{const r=rmOn();$("remB").hidden=!rmReady;$("remB").textContent=r?`Reminder at ${rmTime(r.min)}`:"Remind me every day"};
+const rmMode=()=>!A.user?"sign":rmCan()?"set":"no";
+$("remB").onclick=()=>{const m=rmMode(),r=rmOn();$("rmM").textContent="";
+ $("rmP").textContent=m==="sign"?"Sign in first, so your reminder knows when you have already read for the day.":m==="set"?"You will only get one if you have not finished that day's reading.":rmIOS?"On iPhone, add the app to your Home Screen first. Then open it from there and turn on reminders.":"This browser does not support reminders. Try Chrome, or install the app.";
+ $("rmF").hidden=m!=="set";$("rmOff").hidden=!r;$("rmGo").hidden=m==="no";$("rmGo").disabled=false;$("rmGo").textContent=m==="sign"?"Sign in with Google":r?"Save time":"Turn on";
+ const cur=r?r.min:1140;$("rmS").innerHTML=Array.from({length:48},(_,i)=>i*30).map(x=>`<option value="${x}"${x===cur?" selected":""}>${rmTime(x)}</option>`).join("");$("remD").showModal()};
+$("rmX").onclick=()=>$("remD").close();
+$("rmGo").onclick=async()=>{
+ if(rmMode()==="sign"){$("remD").close();signIn();return}
+ const msg=t=>{$("rmM").textContent=t};$("rmGo").disabled=true;
+ try{
+  if(await Notification.requestPermission()!=="granted"){msg("Notifications are blocked for this app. Allow them in your phone or browser settings, then try again.");$("rmGo").disabled=false;return}
+  msg("Turning on");const min=+$("rmS").value,reg=await rmSave(min);
+  reg.showNotification("Reminders are on",{body:`We will remind you around ${rmTime(min)}.`,icon:"icons/icon-192.png?v=2",badge:"icons/badge.png",tag:"daily",data:"./#daily"}).catch(()=>{});
+  msg(`Done. You will get a reminder around ${rmTime(min)}. It can come up to an hour late.`);$("rmGo").textContent="Save time";$("rmOff").hidden=false;rmDraw()
+ }catch(e){msg("Reminders could not be turned on. Check your connection and try again.")}
+ $("rmGo").disabled=false};
+$("rmOff").onclick=async()=>{try{await rmClear();$("rmM").textContent="Reminders are off.";$("rmOff").hidden=true;$("rmGo").textContent="Turn on"}catch(e){$("rmM").textContent="Could not turn reminders off. Try again."}rmDraw()};
+/* only offer reminders while the sender is running; refresh this device's address now and then */
+const rmCheck=async()=>{
+ try{const r=await fetch(STATE+"?t="+Math.floor(Date.now()/6e5));rmReady=r.ok&&Date.now()-(await r.json()).at<864e5}catch(e){}
+ rmDraw();const r=rmOn();if(r&&rmReady&&remote&&Date.now()-r.at>6048e5)rmSave(r.min).catch(()=>{})};
 /* ---------- welcome page ---------- */
 const wel=$("welcome"),WKEY="wr-welcome";
 const closeWel=()=>{try{localStorage.setItem(WKEY,"1")}catch(e){}if(wel.open)wel.close()};

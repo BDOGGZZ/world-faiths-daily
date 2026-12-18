@@ -1,0 +1,37 @@
+name: Daily reminders
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reminders
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REMINDER_SECRET: ${{ secrets.REMINDER_SECRET }}
+    steps:
+      - id: ready
+        run: if [ -n "$REMINDER_SECRET" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "Add the REMINDER_SECRET setting to turn reminders on"; fi
+      - if: steps.ready.outputs.go
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.go
+        uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - if: steps.ready.outputs.go
+        name: Send reminders that are due
+        run: |
+          npm install --no-save --ignore-scripts --silent web-push@3.6.7
+          mkdir /tmp/state
+          git fetch -q --depth 1 origin reminder-state && git show FETCH_HEAD:last.json > /tmp/state/last.json || true
+          node reminders/send.mjs run /tmp/state/last.json
+      - if: steps.ready.outputs.go
+        name: Remember when this ran
+        run: |
+          cd /tmp/state && git init -q -b reminder-state
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add last.json && git commit -qm "Reminders ran"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" reminder-state
