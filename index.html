@@ -228,6 +228,8 @@ footer p{margin:0}
 @media(prefers-reduced-motion:reduce){.bar10 span{transition:none}}
 /* accounts */
 header .acctb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.getapp{width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:var(--bg);color:var(--ink)}.getapp::backdrop{background:rgba(5,10,30,.6)}.getapp h2{font-size:28px}.getapp ol{padding-left:1.3em}.getapp li{margin-bottom:8px}
+#acct:not([hidden]){margin-left:8px}
 header .acctb:hover{background:#fff;color:#1f3d99}
 header .acctb:focus-visible{outline:3px solid #fff;outline-offset:3px}
 header .wrap>div{display:flex;align-items:center;gap:18px}
@@ -281,7 +283,7 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 <header class="band" style="padding-block:14px">
  <div class="wrap">
   <b>World faiths and their scriptures</b>
-  <div><nav aria-label="Page sections"><a href="#daily">Daily reading</a><a class="acct-only" href="#leaderboard">Leaderboard</a><a href="#overview">Overview</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav><button class="acctb" id="inst" type="button" hidden>Install app</button><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
+  <div><nav aria-label="Page sections"><a href="#daily">Daily reading</a><a class="acct-only" href="#leaderboard">Leaderboard</a><a href="#overview">Overview</a><a href="#christianity">The ten faiths</a><a href="#sources">Sources</a></nav><button class="acctb" id="inst" type="button" hidden>Get the app</button><button class="acctb" id="acct" type="button" hidden>Sign in</button></div>
  </div>
 </header>
 
@@ -463,6 +465,7 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 </div></section>`).join("");
 }
 </script>
+<dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
 <div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Daily reading">
  <div class="ltop"><button class="x" id="lx" type="button" aria-label="Close">&times;</button><div class="bar10" aria-hidden="true"><span id="lbar"></span></div><span class="lxp" id="lxp"></span></div>
  <div class="lbody" id="lbody"><div id="lin"></div></div>
@@ -766,10 +769,17 @@ render();
 </script>
 <script>
 if("serviceWorker" in navigator&&!(window.claude&&window.claude.use))navigator.serviceWorker.register("sw.js").catch(()=>{});
-{let ev=null;const b=document.getElementById("inst");
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
-addEventListener("appinstalled",()=>{b.hidden=true});
-b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true}}
+{let ev=null;const b=document.getElementById("inst"),d=document.getElementById("getapp"),ua=navigator.userAgent;
+const inApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone||document.referrer.startsWith("android-app://")||!!(window.claude&&window.claude.use);
+b.hidden=inApp;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e});
+addEventListener("appinstalled",()=>{b.hidden=true;d.close()});
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const steps=ios?["Open this page in Safari.","Tap the Share button.","Choose Add to Home Screen, then tap Add."]
+ :/Android/.test(ua)?["Open this page in Chrome.","Tap the three dot menu at the top right.","Tap Add to Home screen or Install app, then Install."]
+ :["Open this page in Chrome or Edge.","Click the install icon at the right end of the address bar.","Click Install."];
+document.getElementById("gaSteps").innerHTML=steps.map(x=>"<li>"+x+"</li>").join("");
+b.onclick=async()=>{if(ev){const e=ev;ev=null;e.prompt();await e.userChoice;return}d.showModal()}}
 </script>
 </body>
 </html>
