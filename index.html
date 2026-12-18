@@ -676,7 +676,7 @@ async function startFirebase(){
    const[ps,pr]=await Promise.all([pRef.get(),prRef.get()]);
    if(A.user!==u)return;
    A.profile=pr.exists?pr.data():null;
-   if(!A.profile||!A.profile.name)A.profile={...(A.profile||{}),name:cleanName((u.displayName||"Reader").split(" ")[0]),since:Date.now()};
+   if(!A.profile||!A.profile.name)A.profile={...(A.profile||{}),name:"Reader",since:Date.now()};
    const rd=ps.exists?ps.data():null;
    S=rd?merge(S,rd):S;rollover();saveLocal();
    remote={save:async s=>{await pRef.set(s);const p={...myProfile(),since:A.profile.since||Date.now()};await prRef.set(p,{merge:true});A.profile={...A.profile,...p}},okMsg:"Progress saved to your account, so it follows you to any device."};
