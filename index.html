@@ -236,6 +236,10 @@ header .acctb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid
 #pkList input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin:0}
 #pkList i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lapis);color:#fff;--hole:var(--lapis);padding:8px}#pkList svg{display:block;width:100%;height:100%}
 #pkList b,#pkList small{display:block;line-height:1.25}#pkList small{color:var(--soft);font-size:14px}
+.goto{margin-left:8px;border:0;background:none;padding:8px 6px;font:700 14px "Source Sans 3",system-ui,sans-serif;color:light-dark(#1f3d99,#9fb6ff);text-decoration:underline;cursor:pointer}
+.gof{display:grid;gap:12px;margin-top:16px}.gof label[hidden]{display:none}.gof span{display:block;font-weight:700;margin-bottom:4px}
+.gof select{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:17px "Source Sans 3",system-ui,sans-serif}
+#goD{padding-bottom:0}
 .pkf{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;background:var(--bg);padding:14px 0 20px;margin-top:10px}.pkf .out{margin:0;min-height:58px;flex:none}.pkf .go{margin:0}.pkf .go[disabled]{background:var(--soft);box-shadow:none}
 .getapp::backdrop{background:rgba(5,10,30,.6)}.getapp h2{font-size:28px}.getapp ol{padding-left:1.3em}.getapp li{margin-bottom:8px}
 #acct:not([hidden]){margin-left:8px}
@@ -476,6 +480,7 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 }
 </script>
 <dialog class="getapp pick" id="pickD" aria-labelledby="pkT"><h2 id="pkT">Choose your books</h2><p class="save">Your place in every book is kept, so you can change this any time.</p><button class="out" id="pkAll" type="button">Select all</button><div id="pkList"></div><div class="pkf"><button class="out" id="pkX" type="button">Cancel</button><button class="go" id="pkSave" type="button">Save</button></div></dialog>
+<dialog class="getapp" id="goD" aria-labelledby="goT"><h2 id="goT"></h2><div class="gof"><label><span id="goAl">Book</span><select id="goA"></select></label><label id="goBw"><span>Chapter</span><select id="goB"></select></label></div><p class="save" id="goN"></p><div class="pkf"><button class="out" id="goX" type="button">Cancel</button><button class="go" id="goS" type="button">Read from here</button></div></dialog>
 <dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
 <div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Daily reading">
  <div class="ltop"><button class="x" id="lx" type="button" aria-label="Close">&times;</button><div class="bar10" aria-hidden="true"><span id="lbar"></span></div><span class="lxp" id="lxp"></span></div>
@@ -484,7 +489,7 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 </div>
 <script>
 {
-const M={"christianity": {"src": "The Bible, New Testament", "tr": "King James Version (1611), public domain", "n": 1313}, "islam": {"src": "The Quran", "tr": "Translated by Marmaduke Pickthall (1930), public domain", "n": 1148}, "judaism": {"src": "The Torah", "tr": "Jewish Publication Society translation (1917), public domain", "n": 1134}, "buddhism": {"src": "The Dhammapada", "tr": "Translated by Bhikkhu Sujato, public domain (CC0)", "n": 136}, "hinduism": {"src": "The Bhagavad Gita", "tr": "The Song Celestial, translated by Sir Edwin Arnold (1885), public domain", "n": 113}, "taoism": {"src": "The Tao Te Ching", "tr": "Translated by James Legge (1891), public domain", "n": 81}, "bahai": {"src": "The Hidden Words of Bahá’u’lláh", "tr": "Translated by Shoghi Effendi; shared under the Bahá’í International Community’s free non commercial use terms", "n": 52}, "sikhism": {"src": "Japji Sahib, the opening of the Guru Granth Sahib", "tr": "Retold in plain English for this site", "n": 40}, "jainism": {"src": "The Jain Agamas and the Tattvartha Sutra", "tr": "Retold in plain English for this site", "n": 25}, "shinto": {"src": "The Kojiki (712 CE)", "tr": "Retold in plain English for this site", "n": 20}};
+const M={"christianity": {"src": "The Bible", "tr": "King James Version, public domain", "n": 3327, "file": "bible"}, "islam": {"src": "The Quran", "tr": "Translated by Marmaduke Pickthall (1930), public domain", "n": 1148}, "judaism": {"src": "The Torah", "tr": "Jewish Publication Society translation (1917), public domain", "n": 1134}, "buddhism": {"src": "The Dhammapada", "tr": "Translated by Bhikkhu Sujato, public domain (CC0)", "n": 136}, "hinduism": {"src": "The Bhagavad Gita", "tr": "The Song Celestial, translated by Sir Edwin Arnold (1885), public domain", "n": 113}, "taoism": {"src": "The Tao Te Ching", "tr": "Translated by James Legge (1891), public domain", "n": 81}, "bahai": {"src": "The Hidden Words of Bahá’u’lláh", "tr": "Translated by Shoghi Effendi; shared under the Bahá’í International Community’s free non commercial use terms", "n": 52}, "sikhism": {"src": "Japji Sahib, the opening of the Guru Granth Sahib", "tr": "Retold in plain English for this site", "n": 40}, "jainism": {"src": "The Jain Agamas and the Tattvartha Sutra", "tr": "Retold in plain English for this site", "n": 25}, "shinto": {"src": "The Kojiki (712 CE)", "tr": "Retold in plain English for this site", "n": 20}};
 const ORDER=["christianity","islam","hinduism","buddhism","sikhism","judaism","taoism","bahai","jainism","shinto"];
 const NAME={christianity:"Christianity",islam:"Islam",hinduism:"Hinduism",buddhism:"Buddhism",sikhism:"Sikhism",judaism:"Judaism",taoism:"Taoism",bahai:"Bahá'í Faith",jainism:"Jainism",shinto:"Shinto"};
 const N=ORDER.length,KEY="wr-daily-v1";
@@ -495,8 +500,14 @@ const flame=`<svg viewBox="0 0 24 24" class="flame" aria-hidden="true"><use href
 const day=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 
 /* ---------- state ---------- */
-let S={v:1,pos:{},today:null,days:{},xp:0};
-try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l&&l.v===1)S=l}catch(e){}
+const fresh=()=>({v:1,bv:2,pos:{},jump:{},read:0,today:null,days:{},xp:0});
+/* bv 2: the Bible became Genesis to Revelation, so old New Testament places start again at Genesis */
+const mig=x=>{if(!x||x.bv===2)return x;const o={...x,bv:2,jump:x.jump||{},pos:{...(x.pos||{})}};
+ o.read=Math.max(x.read||0,ORDER.reduce((a,f)=>a+(o.pos[f]||0),0));o.pos.christianity=0;
+ if(x.today)o.today={...x.today,start:{...x.today.start,christianity:0},done:(x.today.done||[]).filter(f=>f!=="christianity")};
+ return o};
+let S=fresh();
+try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l&&l.v===1)S=mig(l)}catch(e){}
 const rollover=()=>{const d=day();if(!S.today||S.today.d!==d){const st={};ORDER.forEach(f=>st[f]=S.pos[f]||0);S.today={d,start:st,done:[],xp:0}}};
 rollover();
 const idx=f=>S.today.start[f]%M[f].n;
@@ -510,15 +521,19 @@ const allDone=()=>doneN()>=goal();
 /* a finished day is stored as N whatever the goal was, so streaks survive changing books */
 const markDay=()=>{const d=S.today.d,n=S.today.done.length;if(n)S.days[d]=Math.max(S.days[d]||0,allDone()?N:Math.min(n,N-1))};
 const merge=(a,b)=>{
- const o={v:1,pos:{},days:{...a.days},xp:Math.max(a.xp||0,b.xp||0),today:null};
+ a=mig(a);b=mig(b);
+ const o={v:1,bv:2,pos:{},jump:{},read:Math.max(a.read||0,b.read||0),days:{...a.days},xp:Math.max(a.xp||0,b.xp||0),today:null};
  const pk=(a.pickAt||0)>=(b.pickAt||0)?a:b;if(Array.isArray(pk.pick)){o.pick=pk.pick;o.pickAt=pk.pickAt||0}
- ORDER.forEach(f=>o.pos[f]=Math.max(a.pos?.[f]||0,b.pos?.[f]||0));
+ /* the furthest place wins, unless one side moved to a new place more recently */
+ ORDER.forEach(f=>{const ja=a.jump?.[f]||0,jb=b.jump?.[f]||0,pa=a.pos?.[f]||0,pb=b.pos?.[f]||0;
+  o.pos[f]=ja>jb?pa:jb>ja?pb:Math.max(pa,pb);if(ja||jb)o.jump[f]=Math.max(ja,jb)});
  for(const[k,v]of Object.entries(b.days||{}))o.days[k]=Math.max(o.days[k]||0,v);
  const ta=a.today,tb=b.today;
  if(ta&&tb&&ta.d===tb.d){const st={};ORDER.forEach(f=>st[f]=Math.min(ta.start?.[f]??0,tb.start?.[f]??0));
   o.today={d:ta.d,start:st,done:[...new Set([...(ta.done||[]),...(tb.done||[])])].filter(f=>ORDER.includes(f)),xp:Math.max(ta.xp||0,tb.xp||0)};
-  o.today.done.forEach(f=>o.pos[f]=Math.max(o.pos[f],st[f]+1));o.days[ta.d]=Math.max(o.days[ta.d]||0,o.today.done.length)}
- else o.today=(!ta?tb:!tb?ta:(ta.d>tb.d?ta:tb));
+  o.days[ta.d]=Math.max(o.days[ta.d]||0,Math.min(o.today.done.length,N))}
+ else{const t=!ta?tb:!tb?ta:(ta.d>tb.d?ta:tb);o.today=t?{...t,start:{...t.start},done:[...(t.done||[])]}:null}
+ if(o.today)ORDER.forEach(f=>{if(!o.today.done.includes(f))o.today.start[f]=o.pos[f]});
  return o};
 
 /* ---------- saving ---------- */
@@ -559,7 +574,7 @@ if(IN_CLAUDE){
 
 /* ---------- readings ---------- */
 const cache={};
-const getItem=(f,i)=>{const k=f+"-"+Math.floor(i/40);
+const getItem=(f,i)=>{const k=(M[f].file||f)+"-"+Math.floor(i/40);
  if(!cache[k])cache[k]=fetch("r/"+k+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete cache[k];throw e});
  return cache[k].then(a=>a[i%40])};
 
@@ -606,7 +621,7 @@ const render=()=>{
  P.forEach(f=>getItem(f,idx(f)).then(it=>{const el=$("ref-"+f);if(el)el.textContent=it.r}).catch(()=>{}));
  $("pickB").textContent=`Choose your books (${G} of ${N})`;
  $("trk").innerHTML=P.map(f=>{const n=M[f].n,p=(S.pos[f]||0)%n,rd=Math.floor((S.pos[f]||0)/n);
-  return `<div class="trk"><span>${E(NAME[f])}</span><div class="bg"><span style="width:${(p/n*100).toFixed(1)}%"></span></div><small>${E(M[f].src)}: ${p.toLocaleString("en-US")} of ${n.toLocaleString("en-US")} parts read${rd?`, finished ${rd} time${rd>1?"s":""}`:""}</small></div>`}).join("");
+  return `<div class="trk"><span>${E(NAME[f])}</span><div class="bg"><span style="width:${(p/n*100).toFixed(1)}%"></span></div><small>${E(M[f].src)}: part ${(p+1).toLocaleString("en-US")} of ${n.toLocaleString("en-US")}${rd?`, finished ${rd} time${rd>1?"s":""}`:""}<button class="goto" type="button" data-f="${f}" aria-label="Go to a place in ${E(M[f].src)}">Go to</button></small></div>`}).join("");
 };
 
 /* ---------- lesson ---------- */
@@ -635,7 +650,7 @@ const showQuiz=()=>{
 };
 const finish=(ok,msg)=>{
  const f=cur;
- if(!isDone(f)){const gain=ok?15:10;S.today.done.push(f);S.pos[f]=Math.max(S.pos[f]||0,S.today.start[f]+1);S.xp+=gain;S.today.xp+=gain;markDay();save()}
+ if(!isDone(f)){const gain=ok?15:10;S.today.done.push(f);S.pos[f]=S.today.start[f]+1;S.read=(S.read||0)+1;S.xp+=gain;S.today.xp+=gain;markDay();save()}
  phase="fed";setFoot(ok?"good":"bad",msg,"Continue");bar();render();lgo.focus({preventScroll:true});
 };
 const nextStep=()=>{
@@ -675,10 +690,24 @@ $("lx").addEventListener("click",close);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&L.classList.contains("on"))close()});
 $("go").addEventListener("click",()=>open());
 $("heroGo").addEventListener("click",()=>open());
+/* ---------- going to a place in a book ---------- */
+{const d=$("goD"),a=$("goA"),b=$("goB");let f=null,T=null,toc=null;
+const opt=(l,v)=>l.map((x,i)=>`<option value="${i}"${i===v?" selected":""}>${E(x)}</option>`).join("");
+const last=(l,p)=>{let r=0;l.forEach((x,i)=>{if(x<=p)r=i});return r};
+const chapters=(p=-1)=>{const c=T[a.value][2];$("goBw").hidden=!c;if(c)b.innerHTML=opt(c.map((_,i)=>String(i+1)),p<0?0:last(c,p))};
+$("trk").addEventListener("click",async e=>{const x=e.target.closest(".goto");if(!x)return;f=x.dataset.f;
+ try{toc=toc||await fetch("r/toc.json").then(r=>{if(!r.ok)throw 0;return r.json()})}catch(_){alert("The list could not load. Check your connection and try again.");return}
+ T=toc[f];const p=(S.pos[f]||0)%M[f].n,i=last(T.map(t=>t[1]),p);
+ $("goT").textContent=M[f].src;$("goAl").textContent=T[0][2]?"Book":"Section";a.innerHTML=opt(T.map(t=>t[0]),i);chapters(p);
+ $("goN").textContent=isDone(f)?"You have read this one today, so your new place starts tomorrow.":"Today's reading will start here and carry on in order.";d.showModal()});
+a.onchange=()=>chapters();
+$("goX").onclick=()=>d.close();
+$("goS").onclick=()=>{const t=T[a.value],i=t[2]?t[2][b.value]:t[1],n=M[f].n;
+ S.pos[f]=Math.floor((S.pos[f]||0)/n)*n+i;S.jump={...S.jump,[f]:Date.now()};if(!isDone(f))S.today.start[f]=S.pos[f];save();render();d.close()};}
 /* ---------- choosing books ---------- */
 {const d=$("pickD"),boxes=()=>[...d.querySelectorAll("input")];
 const count=()=>{const n=boxes().filter(x=>x.checked).length;$("pkSave").disabled=!n;$("pkSave").textContent=n?`Study ${n} book${n>1?"s":""}`:"Pick at least one book";$("pkAll").textContent=n===N?"Clear all":"Select all"};
-$("pickB").onclick=()=>{const p=picks();$("pkList").innerHTML=ORDER.map(f=>`<label><input type="checkbox" value="${f}"${p.includes(f)?" checked":""}><i>${icon(f)}</i><span><b>${E(M[f].src)}</b><small>${E(NAME[f])}${S.pos[f]?`, ${S.pos[f].toLocaleString("en-US")} part${S.pos[f]>1?"s":""} read`:""}</small></span></label>`).join("");count();d.showModal();d.scrollTop=0};
+$("pickB").onclick=()=>{const p=picks();$("pkList").innerHTML=ORDER.map(f=>`<label><input type="checkbox" value="${f}"${p.includes(f)?" checked":""}><i>${icon(f)}</i><span><b>${E(M[f].src)}</b><small>${E(NAME[f])}${S.pos[f]%M[f].n?`, on part ${(S.pos[f]%M[f].n+1).toLocaleString("en-US")}`:""}</small></span></label>`).join("");count();d.showModal();d.scrollTop=0};
 d.addEventListener("change",count);
 $("pkAll").onclick=()=>{const on=boxes().some(x=>!x.checked);boxes().forEach(x=>x.checked=on);count()};
 $("pkX").onclick=()=>d.close();
@@ -694,7 +723,7 @@ const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s
 let FBX=null;
 const curStreak=p=>{if(!p)return 0;const t=day(),y=new Date();y.setDate(y.getDate()-1);return(p.lastFull===t||p.lastFull===day(y))?(p.streak|0):0};
 const myProfile=()=>{const full=Object.keys(S.days).filter(d=>S.days[d]>=N).sort();
- return{name:A.profile?.name||"",xp:S.xp|0,streak:streak(),longest:longest(),lastFull:full[full.length-1]||"",parts:ORDER.reduce((a,f)=>a+(S.pos[f]||0),0),days:full.length,updated:Date.now()}};
+ return{name:A.profile?.name||"",xp:S.xp|0,streak:streak(),longest:longest(),lastFull:full[full.length-1]||"",parts:S.read|0,days:full.length,updated:Date.now()}};
 const cleanName=v=>String(v||"").replace(/\s+/g," ").trim().slice(0,24);
 async function startFirebase(){
  try{
@@ -741,7 +770,7 @@ const deleteAccount=async()=>{
   await FBX.db.collection("profiles").doc(u.uid).delete();
   await FBX.db.collection("progress").doc(u.uid).delete();
   await u.delete();
-  S={v:1,pos:{},today:null,days:{},xp:0};rollover();saveLocal();render();alert("Your account and its data were deleted.");
+  S=fresh();rollover();saveLocal();render();alert("Your account and its data were deleted.");
  }catch(e){remote=keep;msg("Your account could not be fully deleted. Please try again.")}};
 const signOut=()=>FBX&&FBX.auth.signOut();
 async function loadBoard(){

@@ -1,5 +1,5 @@
 // Offline support. Pages come from the network first; readings, fonts and libraries from the saved copy first.
-const C="rd-v1";
+const C="rd-v2";
 const CORE=["./","firebase-config.js?v=3","manifest.webmanifest","icons/icon-192.png"];
 const LIB=["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

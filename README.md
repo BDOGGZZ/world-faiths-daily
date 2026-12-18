@@ -30,7 +30,7 @@ Leaderboard numbers are written by each reader's own browser, so they are for fu
 
 | Faith | Text | Translation |
 |---|---|---|
-| Christianity | New Testament | King James Version (1611), public domain |
+| Christianity | The Bible, Genesis to Revelation | King James Version, public domain |
 | Islam | Quran | Marmaduke Pickthall (1930), public domain |
 | Judaism | Torah | Jewish Publication Society (1917), public domain |
 | Hinduism | Bhagavad Gita | Sir Edwin Arnold, The Song Celestial (1885), public domain |

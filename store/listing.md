@@ -11,7 +11,7 @@ Read a little of the world's great scriptures every day.
 Each day you get one short reading from ten faiths, then a quick question to check you read it. Finish all ten to keep your streak. Tomorrow picks up where you stopped.
 
 What you read:
-- Christianity: the New Testament (King James Version)
+- Christianity: the Bible, Genesis to Revelation (King James Version)
 - Islam: the Quran (Pickthall translation)
 - Judaism: the Torah (JPS 1917)
 - Hinduism: the Bhagavad Gita (Edwin Arnold)
