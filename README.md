@@ -4,7 +4,7 @@ An illustrated guide to ten major world religions (Christianity, Islam, Hinduism
 
 ## Daily reading
 
-Choose which of the ten holy books to study. Each day you read one short part of each one you chose and answer a quick "fill in the missing word" question. Finish them all to keep your streak. Readings continue where you left off, so over time you read each text from beginning to end.
+Choose which of the ten holy books to study. Each day you read one short part of each one you chose and answer a question about what you just read. Finish them all to keep your streak. Readings continue where you left off, so over time you read each text from beginning to end.
 
 ## Running it
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World religions and scriptures</title>
-<meta name="claude:search" content="An illustrated guide and daily reading app for ten major world religions: Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, the Bahá'í Faith, Jainism and Shinto. Each day you read one short part of each faith's scripture, answer a fill in the missing word question, earn XP and keep a streak, like a language learning app. Also covers core beliefs, holy books, a followers chart and a timeline on a black and white page with yellow accents.">
+<meta name="claude:search" content="An illustrated guide and daily reading app for ten major world religions: Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, the Bahá'í Faith, Jainism and Shinto. Each day you read one short part of each faith's scripture, answer a question about what you read, earn XP and keep a streak, like a language learning app. Also covers core beliefs, holy books, a followers chart and a timeline on a black and white page with yellow accents.">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icons/icon-192.png?v=2">
@@ -272,6 +272,7 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 .err{color:var(--ink);font-weight:700;margin-top:10px}
 @media(max-width:600px){.stats.six{grid-template-columns:repeat(2,minmax(0,1fr))}header .acctb{padding:0 12px}}
 /* tabs and welcome page */
+.quiz h3{line-height:1.2}.opts.long .opt{text-align:left;font-weight:500;font-size:17px;line-height:1.4;padding:14px 16px}
 .dayok{margin:20px 0 -6px;font-weight:700}
 .goalb{display:block;width:100%;margin-top:18px;padding:14px 16px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .goalb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -441,7 +442,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  <svg class="wf" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flame"/></svg>
  <h2 id="wT">Welcome to Religion Daily</h2>
  <p class="wl">Ten faiths. Their holy books. A few minutes a day.</p>
- <ul><li><b>Choose your books.</b> Study one scripture or all ten, from the Bible to the Quran to the Tao Te Ching.</li><li><b>Read a little every day.</b> Read a short passage, answer one question and earn XP.</li><li><b>Keep your streak.</b> Come back tomorrow and pick up right where you stopped.</li></ul>
+ <ul><li><b>Choose your books.</b> Study one scripture or all ten, from the Bible to the Quran to the Tao Te Ching.</li><li><b>Read a little every day.</b> Read a short passage, answer a question about it and earn XP.</li><li><b>Keep your streak.</b> Come back tomorrow and pick up right where you stopped.</li></ul>
  <button class="go" id="wGo" type="button">Start reading</button>
  <button class="wout" id="wSign" type="button" hidden>Sign in with Google</button>
  <p class="ws" id="wErr" aria-live="polite"></p>
@@ -688,29 +689,49 @@ const getItem=(f,i)=>{const k=(M[f].file||f)+"-"+Math.floor(i/40);
  if(!cache[k])cache[k]=fetch("r/"+k+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete cache[k];throw e});
  return cache[k].then(a=>a[i%40])};
 
-/* ---------- quiz ---------- */
-const STOP=new Set("about above after again against among being below between could doing during every having their there these those through under until where which while would shall should unto shalt hath doth before other another because cannot itself himself herself themselves yourself within without whose still never always things thing saying words even those whether whereof thereof therefore wherefore behold verily ye".split(" "));
+/* ---------- questions about the reading ---------- */
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const rnd=seed=>{let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const WRE=/[A-Za-z\u00C0-\u024F]+/g;
-const cand=s=>(s.match(WRE)||[]).filter(w=>w.length>=5&&!STOP.has(w.toLowerCase()));
-const quiz=(item,seed)=>{
- const text=(item.v?item.v.map(r=>r[1]):item.p).join("\n");
- const r=rnd(hash(seed));
- const sents=text.split(/(?<=[.;:!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>=25&&s.length<=240&&cand(s).length);
- if(!sents.length)return null;
- const s=sents[Math.floor(r()*sents.length)],cs=cand(s),w=cs[Math.floor(r()*cs.length)];
- const inS=new Set((s.match(WRE)||[]).map(x=>x.toLowerCase()));
- const cap=/^[A-Z]/.test(w),seen=new Set(),pool=[];
- for(const x of cand(text)){const k=x.toLowerCase();if(!inS.has(k)&&!seen.has(k)){seen.add(k);pool.push(x)}}
- let same=pool.filter(x=>/^[A-Z]/.test(x)===cap);
- const extra=["mountain","silver","river","garden","shadow","morning","kingdom","harvest","window","journey","thunder","flower"].filter(x=>!inS.has(x)&&!seen.has(x));
- const fix=x=>cap?x[0].toUpperCase()+x.slice(1):x.toLowerCase();
- if(same.length<2)same=same.concat(pool.filter(x=>!same.includes(x)).map(fix),extra.map(fix));
- const opts=[];while(opts.length<2&&same.length){const k=Math.floor(r()*same.length);const x=same.splice(k,1)[0];if(x.toLowerCase()!==w.toLowerCase()&&!opts.includes(x))opts.push(x)}
- const all=[w,...opts].sort(()=>r()-.5);
- const at=s.search(new RegExp("\\b"+w+"\\b"));
- return{before:s.slice(0,at),after:s.slice(at+w.length),answer:w,opts:all}};
+const mix=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let QS=null;
+const written=()=>QS||(QS=fetch("r/questions.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{QS=null;return{}}));
+const textOf=it=>(it.v?it.v.map(r=>r[1]):it.p).map(t=>t.replace(/\s+/g," ").trim());
+/* whole thoughts of a readable length, cut only at punctuation */
+const lines=it=>{const out=[];
+ for(const t of textOf(it))for(let x of t.split(/(?<=[.!?][”’"']?)\s+(?=[“‘"'A-Z(])/)){x=x.trim();
+  if(x.length>120){const c=x.slice(0,118),k=Math.max(c.lastIndexOf(";"),c.lastIndexOf(":"),c.lastIndexOf(","));if(k<40)continue;x=x.slice(0,k)}
+  x=x.replace(/^[“‘"'(]+|[”’"')\s,;:.]+$/g,"");if((x.match(/\(/g)||[]).length!==(x.match(/\)/g)||[]).length)x=x.replace(/[()]/g,"");if(x.length>=32)out.push(x)}
+ return out};
+const flat=t=>t.toLowerCase().replace(/[^\p{L}]+/gu," ").trim();
+/* who said it */
+const PEOPLE="Abraham Abram Isaac Jacob Esau Joseph Moses Aaron Joshua Samuel Saul David Solomon Elijah Elisha Isaiah Jeremiah Daniel Ezekiel Job Noah Adam Pharaoh Laban Rachel Leah Sarah Sarai Rebekah Judah Reuben Balaam Balak Gideon Samson Delilah Ruth Naomi Boaz Jonathan Nathan Absalom Joab Ahab Jezebel Hezekiah Nebuchadnezzar Esther Mordecai Haman Eliphaz Bildad Zophar Elihu Peter Paul John James Andrew Philip Thomas Pilate Herod Mary Martha Festus Agrippa Nicodemus Barnabas Eli Hannah Lot Caleb Miriam Jethro Korah Arjuna Krishna Sanjaya".split(" ");
+const DIV=["God","the LORD","the LORD God","Jesus"];
+const NOTNAME=new Set("And Then But He She They Thus For When Now So Who Which What That This These Those Ye Thou Thy Behold Yet All One Some Men Let If As In Of To By Others People Israel".split(" "));
+const SAID=/(?:^|\b(?:And|Then|But|So|Now|and|then|But)\s)(the LORD God|the LORD|[A-Z][a-z]{2,})\s(?:answered and said|said|answered|spake)(?:\sunto\s[^,:;.]{2,40})?,\s(?:saying,\s)?([A-Z“‘][^]*)$|(?:^|\b(?:And|Then|But|and|then)\s)(the LORD God|the LORD|[A-Z][a-z]{2,})\s(?:said|answered|spoke)(?:\sunto\s[^,:;.‘]{2,40})?:\s‘([^]*)$/;
+const whoSaid=(it,r)=>{const T=textOf(it),found=[];
+ for(const t of T){const m=t.match(SAID);if(!m)continue;const n=m[1]||m[3];let q=(m[2]||m[4]).replace(/^[“‘]+/,"");if(NOTNAME.has(n))continue;
+  const e=q.search(/[.?!]/);if(e>0&&e<120)q=q.slice(0,e+1);else{const c=q.slice(0,110),k=Math.max(c.lastIndexOf(";"),c.lastIndexOf(":"),c.lastIndexOf(","));if(k<25)continue;q=q.slice(0,k)}
+  if(q.length>=18&&!/[‘“]/.test(q))found.push([n,q.replace(/[”’]+$/,"")])}
+ if(!found.length)return null;
+ const[n,q]=found[Math.floor(r()*found.length)],all=T.join(" "),god=DIV.includes(n);
+ const near=PEOPLE.filter(x=>x!==n&&new RegExp("\\b"+x+"\\b").test(all)),far=["Moses","David","Abraham","Samuel","Joshua","Elijah","Jacob"].filter(x=>x!==n&&!near.includes(x));
+ const o=mix(near,r).concat(mix(far,r));if(!god&&r()<.5)o.splice(1,0,/\bJesus\b/.test(all)?"Jesus":"the LORD");
+ return{q:"Who said this?",quote:q,a:n,o:o.filter(x=>x!==n).slice(0,2)}};
+/* what order things came in */
+const order=(it,r)=>{const all=flat(textOf(it).join(" ")),L=lines(it).filter((x,i,a)=>{const k=flat(x);return a.findIndex(y=>flat(y)===k)===i&&all.indexOf(k)===all.lastIndexOf(k)});
+ if(L.length<3)return null;const n=Math.floor(L.length/3),p=[0,1,2].map(i=>L[i*n+Math.floor(r()*n)]),last=r()<.5;
+ return{q:last?"Which of these comes last in what you just read?":"Which of these comes first in what you just read?",a:p[last?2:0],o:last?[p[0],p[1]]:[p[1],p[2]]}};
+/* what was really in the reading */
+const inside=async(f,i,it,r)=>{const L=lines(it);if(!L.length)return null;const all=flat(textOf(it).join(" ")),n=M[f].n,o=[],seen=new Set();
+ for(const d of mix([2,3,4,5,6,-2,-3,-4,-5,7,-6,8],r)){if(o.length>1)break;const k=i+d;if(k<0||k>=n)continue;
+  let x;try{x=await getItem(f,k)}catch(e){continue}
+  const c=mix(lines(x),r).find(y=>!all.includes(flat(y))&&!seen.has(flat(y)));if(c){seen.add(flat(c));o.push(c)}}
+ return o.length<2?null:{q:`Which of these is in ${it.r}?`,a:L[Math.floor(r()*L.length)],o}};
+const ask1=async(f,i,it,seed)=>{const r=rnd(hash(seed)),w=((await written())[f]||{})[it.r];let x=null;
+ if(w)x={q:w[0],a:w[1],o:[w[2],w[3]]};
+ else{if((f==="christianity"||f==="judaism")&&r()<.75)x=whoSaid(it,r);
+  if(!x&&r()<.5)x=order(it,r);if(!x)x=await inside(f,i,it,r);if(!x)x=order(it,r)}
+ return x&&{...x,opts:mix([x.a,...x.o],r)}};
 
 /* ---------- daily panel ---------- */
 const streak=()=>{let n=0;const d=new Date();if((S.days[day(d)]||0)<N)d.setDate(d.getDate()-1);while((S.days[day(d)]||0)>=N){n++;d.setDate(d.getDate()-1)}return n};
@@ -739,7 +760,7 @@ const render=()=>{
 
 /* ---------- lesson ---------- */
 const L=$("lesson"),lin=$("lin"),foot=$("lfoot"),lgo=$("lgo"),fb=$("fb");
-let queue=[],cur=null,phase="",step=null,lastFocus=null,review=false,extra=false;
+let queue=[],cur=null,phase="",step=null,quizP=null,lastFocus=null,review=false,extra=false;
 /* extra parts read on from the reader's real place, after the day's part */
 const at=f=>extra?(S.pos[f]||0)%M[f].n:idx(f);
 const second=t=>{$("lgo2").hidden=!t;$("lgo2").textContent=t||""};
@@ -748,7 +769,7 @@ const setFoot=(cls,msg,btn,show=true)=>{second("");foot.className="lfoot"+(cls?"
 const showRead=async f=>{
  cur=f;phase="read";lin.innerHTML=`<p class="ref">Loading the reading</p>`;setFoot("","", "I've read it",false);$("lbody").scrollTop=0;
  let it;try{it=await getItem(f,at(f))}catch(e){lin.innerHTML=`<p class="ref">This reading could not load. Check your connection and try again.</p>`;setFoot("","","Try again");phase="retry";return}
- if(cur!==f)return;step=it;
+ if(cur!==f)return;step=it;if(!review){const i=at(f);quizP=ask1(f,i,it,S.today.d+f+i).catch(()=>null)}
  const body=it.v?it.v.map(([n,t])=>`<p><sup>${E(n)}</sup>${E(t)}</p>`).join(""):it.p.map(t=>`<p>${E(t)}</p>`).join("");
  lin.innerHTML=`<div class="lhead"><i>${icon(f)}</i><div><h2>${E(NAME[f])}</h2><p>${E(M[f].src)}${extra?", extra reading":round(f)>1?`, reading through again (round ${round(f)})`:""}</p></div></div>
  <p class="ref">${E(it.r)}</p><div class="passage${it.poem?" poem":""}">${body}</div>
@@ -756,12 +777,12 @@ const showRead=async f=>{
  if(review){setFoot("","Already read today","Read the next part");second("Close")}else setFoot("","","I've read it");
  lgo.focus({preventScroll:true});
 };
-const showQuiz=()=>{
- const q=quiz(step,S.today.d+cur+(extra?S.pos[cur]:""));
- if(!q){finish(true,"Reading complete. +10 XP");return}
- phase="quiz";
- lin.innerHTML=`<div class="quiz"><h3>Fill in the missing word</h3><p class="qs">${E(q.before)}<em>?</em>${E(q.after)}</p><div class="opts">${q.opts.map(o=>`<button class="opt" data-o="${E(o)}">${E(o)}</button>`).join("")}</div></div>`;
- lin.dataset.ans=q.answer;setFoot("","","Continue",false);$("lbody").scrollTop=0;
+const showQuiz=async()=>{
+ const f=cur,it=step;phase="wait";const q=await quizP;if(cur!==f||step!==it)return;
+ if(!q){finish(true,"Reading complete. +15 XP");return}
+ phase="quiz";const long=q.opts.some(o=>o.length>34);
+ lin.innerHTML=`<div class="quiz"><h3>${E(q.q)}</h3>${q.quote?`<p class="qs">“${E(q.quote)}”</p>`:""}<div class="opts${long?" long":""}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${E(o[0].toUpperCase()+o.slice(1))}</button>`).join("")}</div></div>`;
+ lin.dataset.ans=q.opts.indexOf(q.a);setFoot("","","Continue",false);$("lbody").scrollTop=0;
  lin.querySelector(".opt").focus({preventScroll:true});
 };
 const finish=(ok,msg)=>{
@@ -827,10 +848,10 @@ lgo.addEventListener("click",()=>{
 });
 lin.addEventListener("click",e=>{
  const b=e.target.closest(".opt");if(!b||phase!=="quiz")return;
- const ans=lin.dataset.ans,ok=b.dataset.o===ans;
- lin.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("ok")});
+ const ans=lin.dataset.ans,ok=b.dataset.i===ans;
+ lin.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.i===ans)x.classList.add("ok")});
  if(!ok)b.classList.add("no");
- finish(ok,ok?"Correct! +15 XP":`The word was "${ans}". Reading still counts: +10 XP`);
+ finish(ok,ok?"Correct! +15 XP":"Not quite. The right answer is marked. +10 XP");
 });
 $("lx").addEventListener("click",close);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&L.classList.contains("on"))close()});
