@@ -260,6 +260,54 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 .board li.empty{display:block;color:var(--soft);padding:18px 6px}
 .prof{background:var(--tint)}
 .stats.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+/* reading length */
+.plen{margin-top:18px}
+.plen>span{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.plen>div{display:flex;gap:8px}
+.plen button{flex:1 1 0;min-height:56px;border:2px solid var(--rule);border-bottom-width:4px;border-radius:14px;background:var(--bg);color:var(--ink);font:700 16px/1.15 "Source Sans 3",system-ui,sans-serif;cursor:pointer;padding:6px}
+.plen button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.plen button[aria-pressed=true]{border-color:var(--yel);background:var(--pale)}
+.plen button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.qn{font-size:13px;font-weight:700;color:var(--soft);margin:8px 0 0;text-transform:uppercase;letter-spacing:.05em}
+.mynote{background:var(--pale);border-left:4px solid var(--yel);border-radius:10px;padding:12px 14px;margin:14px 0 4px;font-size:16px}
+.node small.mine{color:var(--ink);font-weight:700}
+/* avatars */
+.av{display:grid;place-items:center;border-radius:50%;overflow:hidden;flex:none;width:40px;height:40px;font-size:18px}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av>span{width:100%;height:100%;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700}
+.av svg{width:58%;height:58%;display:block}
+header .acctb.has{display:inline-flex;align-items:center;gap:8px;padding:0 12px 0 4px}
+header .acctb .av{width:34px;height:34px;font-size:16px}
+header .acctb .nm{overflow:hidden;text-overflow:ellipsis}
+.board li{grid-template-columns:3em auto minmax(0,1fr) auto}
+.board li .av{width:36px;height:36px;font-size:16px}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,32px);align-items:center;margin-bottom:18px}
+.phead .av.big{width:clamp(104px,20vw,140px);height:clamp(104px,20vw,140px);font-size:clamp(44px,8vw,60px);box-shadow:0 6px 0 var(--rule)}
+.phead .lede{margin:6px 0 10px}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pbtns .out{margin:0;min-height:46px}
+.pupl{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.pupl:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.perr{color:var(--ink);font-size:14px;margin:6px 0 0}
+.prof h3{font-size:24px;margin:28px 0 12px}
+.looks{display:flex;flex-wrap:wrap;gap:10px}
+.sw,.sy{border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.sw{width:44px;height:44px}
+.sy{width:50px;height:50px;display:grid;place-items:center;padding:9px;font:700 21px/1 Fraunces,Georgia,serif}
+.sy svg{width:100%;height:100%;display:block}
+.sw[aria-pressed=true],.sy[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg)}
+.sw:focus-visible,.sy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.ach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--rule);border-radius:16px;padding:12px;background:var(--bg)}
+.ach i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--soft);padding:11px}
+.ach i svg{width:100%;height:100%;display:block}
+.ach.got{border-color:var(--yel)}.ach.got i{background:var(--yel);color:#111}
+.ach b{display:block;font-size:17px;line-height:1.2}
+.ach small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.pbar{height:9px;border-radius:5px;background:var(--tint);overflow:hidden;margin:6px 0 2px}
+.pbar span{display:block;height:100%;background:var(--yel);min-width:3px}
+@media(max-width:480px){.phead{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.pbtns{justify-content:center}.board li{grid-template-columns:2.2em auto minmax(0,1fr) auto;gap:8px}}
 .nameF{margin-top:24px}
 .nameF label{display:block;font-weight:700;margin-bottom:6px}
 .nameF>div{display:flex;gap:10px;flex-wrap:wrap}
@@ -334,7 +382,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  <div class="wrap">
   <div>
    <h2>Read a little scripture every day</h2>
-   <p class="lede">Read one short part of each book you chose, then answer a quick question. Finish them all to keep your streak.</p>
+   <p class="lede">Read part of each book you chose, then answer three quick questions. Finish them all to keep your streak.</p>
    <div class="stats">
     <div class="stat" id="st-streak"><b><svg viewBox="0 0 24 24" class="flame" aria-hidden="true"><use href="#s-flame"/></svg><em id="streak" style="font-style:normal">0</em></b><span>day streak</span></div>
     <div class="stat"><b id="todayN">0 of 10</b><span>read today</span></div>
@@ -342,6 +390,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
    </div>
    <div class="week" id="week" aria-label="Last seven days"></div>
    <button class="goalb" id="goalB" type="button"></button>
+   <div class="plen" role="group" aria-labelledby="plenL"><span id="plenL">Reading length</span><div id="plen"><button type="button" data-p="1" aria-pressed="false">Light<small>1 part a book</small></button><button type="button" data-p="2" aria-pressed="true">Regular<small>2 parts a book</small></button><button type="button" data-p="3" aria-pressed="false">Deep<small>3 parts a book</small></button></div></div>
    <p class="dayok" id="dayok" hidden>Today is done. Your streak is safe.</p>
    <button class="go" id="go" type="button">Start today's reading</button>
    <button class="out pickb" id="toBooks" type="button">Choose your books</button>
@@ -619,6 +668,8 @@ rollover();
 const idx=f=>S.today.start[f]%M[f].n;
 const round=f=>Math.floor(S.today.start[f]/M[f].n)+1;
 const isDone=f=>S.today.done.includes(f);
+/* how many parts of each book make a day: 1, 2 (the default) or 3 */
+const plen=()=>[1,2,3].includes(S.parts)?S.parts:2;
 /* the books this reader chose; everyone starts with all ten */
 const picks=()=>{const p=Array.isArray(S.pick)?ORDER.filter(f=>S.pick.includes(f)):[];return p.length?p:ORDER};
 const goal=()=>picks().length;
@@ -633,13 +684,16 @@ const merge=(a,b)=>{
  const gl=(a.sgAt||0)>=(b.sgAt||0)?a:b;if(gl.sgAt){o.sg=gl.sg||0;o.sgAt=gl.sgAt;if(gl.sgNo)o.sgNo=gl.sgNo}
  const fa=(a.faithAt||0)>=(b.faithAt||0)?a:b;if(fa.faithAt){o.faith=fa.faith||"";o.faithAt=fa.faithAt}
  if(a.askAt||b.askAt)o.askAt=Math.max(a.askAt||0,b.askAt||0);
+ const pl=(a.partsAt||0)>=(b.partsAt||0)?a:b;if(pl.partsAt){o.parts=pl.parts;o.partsAt=pl.partsAt}
+ const pv=(a.picAt||0)>=(b.picAt||0)?a:b;if(pv.picAt){o.pic=pv.pic||"";o.av=pv.av||null;o.picAt=pv.picAt}
+ if(a.revs||b.revs)o.revs=Math.max(a.revs||0,b.revs||0);
  /* the furthest place wins, unless one side moved to a new place more recently */
  ORDER.forEach(f=>{const ja=a.jump?.[f]||0,jb=b.jump?.[f]||0,pa=a.pos?.[f]||0,pb=b.pos?.[f]||0;
   o.pos[f]=ja>jb?pa:jb>ja?pb:Math.max(pa,pb);if(ja||jb)o.jump[f]=Math.max(ja,jb)});
  for(const[k,v]of Object.entries(b.days||{}))o.days[k]=Math.max(o.days[k]||0,v);
  const ta=a.today,tb=b.today;
  if(ta&&tb&&ta.d===tb.d){const st={};ORDER.forEach(f=>st[f]=Math.min(ta.start?.[f]??0,tb.start?.[f]??0));
-  o.today={d:ta.d,start:st,done:[...new Set([...(ta.done||[]),...(tb.done||[])])].filter(f=>ORDER.includes(f)),xp:Math.max(ta.xp||0,tb.xp||0)};
+  o.today={d:ta.d,start:st,done:[...new Set([...(ta.done||[]),...(tb.done||[])])].filter(f=>ORDER.includes(f)),xp:Math.max(ta.xp||0,tb.xp||0),rd:{...(tb.rd||{}),...(ta.rd||{})},rev:!!(ta.rev||tb.rev)};
   o.days[ta.d]=Math.max(o.days[ta.d]||0,Math.min(o.today.done.length,N))}
  else{const t=!ta?tb:!tb?ta:(ta.d>tb.d?ta:tb);o.today=t?{...t,start:{...t.start},done:[...(t.done||[])]}:null}
  if(o.today)ORDER.forEach(f=>{if(!o.today.done.includes(f))o.today.start[f]=o.pos[f]});
@@ -727,11 +781,22 @@ const inside=async(f,i,it,r)=>{const L=lines(it);if(!L.length)return null;const 
   let x;try{x=await getItem(f,k)}catch(e){continue}
   const c=mix(lines(x),r).find(y=>!all.includes(flat(y))&&!seen.has(flat(y)));if(c){seen.add(flat(c));o.push(c)}}
  return o.length<2?null:{q:`Which of these is in ${it.r}?`,a:L[Math.floor(r()*L.length)],o}};
-const ask1=async(f,i,it,seed)=>{const r=rnd(hash(seed)),w=((await written())[f]||{})[it.r];let x=null;
+const ask1=async(f,i,it,seed,noW)=>{const r=rnd(hash(seed)),w=noW?null:((await written())[f]||{})[it.r];let x=null;
  if(w)x={q:w[0],a:w[1],o:[w[2],w[3]]};
  else{if((f==="christianity"||f==="judaism")&&r()<.75)x=whoSaid(it,r);
   if(!x&&r()<.5)x=order(it,r);if(!x)x=await inside(f,i,it,r);if(!x)x=order(it,r)}
  return x&&{...x,opts:mix([x.a,...x.o],r)}};
+
+/* several different questions from the parts just read */
+const askMany=async(f,list,count,seed)=>{const out=[],seen=new Set();
+ for(let j=0;j<count*4&&out.length<count;j++){const g=list[(list.length-1-j%list.length)];
+  const x=await ask1(f,g.i,g.it,seed+"|"+j,j>=list.length).catch(()=>null);if(!x)continue;const k=flat(x.q+" "+x.a);if(seen.has(k))continue;seen.add(k);out.push(x)}
+ return out};
+/* which book a line comes from, for the bonus review */
+const whichBook=(f,it,r,P)=>{const L=lines(it);if(!L.length||P.length<2)return null;
+ const o=mix(P.filter(x=>x!==f),r).slice(0,2).map(x=>M[x].src);
+ return{q:"Which book is this line from?",quote:L[Math.floor(r()*L.length)],a:M[f].src,o,opts:mix([M[f].src,...o],r)}};
+const OWN=f=>`This is your own faith. It's good to keep reading your own scripture, and we recommend reading the other faiths as well. Seeing what others believe helps you understand the people around you.`;
 
 /* ---------- daily panel ---------- */
 const streak=()=>{let n=0;const d=new Date();if((S.days[day(d)]||0)<N)d.setDate(d.getDate()-1);while((S.days[day(d)]||0)>=N){n++;d.setDate(d.getDate()-1)}return n};
@@ -751,9 +816,11 @@ const render=()=>{
  else{g.disabled=false;g.textContent=done?`Continue: ${done} of ${G} read`:"Start today's reading";h.textContent=done?"Continue today's reading":"Start today's reading"}
  $("dayok").hidden=done<G;
  const nx=P.find(f=>!isDone(f));
- $("path").innerHTML=P.map(f=>`<li><button class="node${isDone(f)?" done":""}${f===nx?" next":""}" data-f="${f}"><i>${icon(f)}</i><span><b>${E(NAME[f])}</b><small id="ref-${f}">${E(M[f].src)}</small></span></button></li>`).join("");
+ $("path").innerHTML=P.map(f=>`<li><button class="node${isDone(f)?" done":""}${f===nx?" next":""}" data-f="${f}"><i>${icon(f)}</i><span><b>${E(NAME[f])}</b><small id="ref-${f}">${E(M[f].src)}</small>${f===S.faith?`<small class="mine">Your faith</small>`:""}</span></button></li>`).join("");
  P.forEach(f=>getItem(f,idx(f)).then(it=>{const el=$("ref-"+f);if(el)el.textContent=it.r}).catch(()=>{}));
  $("pickB").textContent=`Choose your books (${G} of ${N})`;
+ document.querySelectorAll("#plen button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.p===plen())));
+ drawMe();
  $("trk").innerHTML=P.map(f=>{const n=M[f].n,p=(S.pos[f]||0)%n,rd=Math.floor((S.pos[f]||0)/n);
   return `<div class="trk"><span>${E(NAME[f])}</span><div class="bg"><span style="width:${(p/n*100).toFixed(1)}%"></span></div><small>${E(M[f].src)}: part ${(p+1).toLocaleString("en-US")} of ${n.toLocaleString("en-US")}${rd?`, finished ${rd} time${rd>1?"s":""}`:""}<button class="goto" type="button" data-f="${f}" aria-label="Go to a place in ${E(M[f].src)}">Go to</button></small></div>`}).join("");
 };
@@ -761,37 +828,65 @@ const render=()=>{
 /* ---------- lesson ---------- */
 const L=$("lesson"),lin=$("lin"),foot=$("lfoot"),lgo=$("lgo"),fb=$("fb");
 let queue=[],cur=null,phase="",step=null,quizP=null,lastFocus=null,review=false,extra=false;
+let pk=0,got=[],qs=[],qi=0,score=0,bonus=false;
+const fresh1=()=>{pk=0;got=[];qs=[];qi=0;score=0};
+const tparts=()=>extra||review?1:plen();
 /* extra parts read on from the reader's real place, after the day's part */
-const at=f=>extra?(S.pos[f]||0)%M[f].n:idx(f);
+const at=f=>extra?(S.pos[f]||0)%M[f].n:(S.today.start[f]+(review?0:pk))%M[f].n;
 const second=t=>{$("lgo2").hidden=!t;$("lgo2").textContent=t||""};
 const bar=()=>{$("lbar").style.width=(doneN()/goal()*100)+"%";$("lxp").textContent="+"+S.today.xp+" XP today"};
 const setFoot=(cls,msg,btn,show=true)=>{second("");foot.className="lfoot"+(cls?" "+cls:"");fb.textContent=msg;lgo.textContent=btn;lgo.hidden=!show};
 const showRead=async f=>{
  cur=f;phase="read";lin.innerHTML=`<p class="ref">Loading the reading</p>`;setFoot("","", "I've read it",false);$("lbody").scrollTop=0;
  let it;try{it=await getItem(f,at(f))}catch(e){lin.innerHTML=`<p class="ref">This reading could not load. Check your connection and try again.</p>`;setFoot("","","Try again");phase="retry";return}
- if(cur!==f)return;step=it;if(!review){const i=at(f);quizP=ask1(f,i,it,S.today.d+f+i).catch(()=>null)}
+ if(cur!==f)return;step=it;const T=tparts(),lastP=pk>=T-1;
+ if(!review){const i=at(f);got[pk]={i,it};if(lastP)quizP=askMany(f,got.filter(Boolean),extra?1:3,S.today.d+f+i).catch(()=>[])}
  const body=it.v?it.v.map(([n,t])=>`<p><sup>${E(n)}</sup>${E(t)}</p>`).join(""):it.p.map(t=>`<p>${E(t)}</p>`).join("");
- lin.innerHTML=`<div class="lhead"><i>${icon(f)}</i><div><h2>${E(NAME[f])}</h2><p>${E(M[f].src)}${extra?", extra reading":round(f)>1?`, reading through again (round ${round(f)})`:""}</p></div></div>
+ lin.innerHTML=`<div class="lhead"><i>${icon(f)}</i><div><h2>${E(NAME[f])}</h2><p>${E(M[f].src)}${extra?", extra reading":round(f)>1?`, reading through again (round ${round(f)})`:""}${T>1?`, part ${pk+1} of ${T}`:""}</p></div></div>
+ ${f===S.faith&&!review?`<p class="mynote">${E(OWN(f))}</p>`:""}
  <p class="ref">${E(it.r)}</p><div class="passage${it.poem?" poem":""}">${body}</div>
  <p class="tr">${E(M[f].tr)}.${it.retold?" These are summaries of the teaching, not a word for word translation.":""}</p>`;
- if(review){setFoot("","Already read today","Read the next part");second("Close")}else setFoot("","","I've read it");
+ if(review){setFoot("","Already read today","Read the next part");second("Close")}else setFoot("",lastP?"":`Part ${pk+1} of ${T}`,lastP?"I've read it":`Next part (${pk+2} of ${T})`);
  lgo.focus({preventScroll:true});
 };
 const showQuiz=async()=>{
- const f=cur,it=step;phase="wait";const q=await quizP;if(cur!==f||step!==it)return;
- if(!q){finish(true,"Reading complete. +15 XP");return}
- phase="quiz";const long=q.opts.some(o=>o.length>34);
- lin.innerHTML=`<div class="quiz"><h3>${E(q.q)}</h3>${q.quote?`<p class="qs">“${E(q.quote)}”</p>`:""}<div class="opts${long?" long":""}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${E(o[0].toUpperCase()+o.slice(1))}</button>`).join("")}</div></div>`;
+ const f=cur,it=step;phase="wait";setFoot("","Getting your questions ready","Continue",false);const q=await quizP;if(cur!==f||step!==it)return;
+ qs=Array.isArray(q)?q:[];qi=0;score=0;
+ if(!qs.length){score=1;finish(true,"Reading complete.");return}
+ showQ();
+};
+const showQ=()=>{
+ const q=qs[qi];phase="quiz";const long=q.opts.some(o=>o.length>34);
+ const head=qs.length>1?`<p class="qn">${bonus?"Bonus review: ":""}Question ${qi+1} of ${qs.length}</p>`:"";
+ lin.innerHTML=`<div class="quiz">${head}<h3>${E(q.q)}</h3>${q.quote?`<p class="qs">“${E(q.quote)}”</p>`:""}<div class="opts${long?" long":""}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${E(o[0].toUpperCase()+o.slice(1))}</button>`).join("")}</div></div>`;
  lin.dataset.ans=q.opts.indexOf(q.a);setFoot("","","Continue",false);$("lbody").scrollTop=0;
  lin.querySelector(".opt").focus({preventScroll:true});
 };
+/* 10 XP for each part read and 5 for each right answer */
 const finish=(ok,msg)=>{
- const f=cur,gain=ok?15:10;
+ const f=cur,T=extra?1:plen(),gain=10*T+5*score;
  if(extra){rollover();if(isDone(f)){S.pos[f]=(S.pos[f]||0)+1;S.read=(S.read||0)+1;S.xp+=gain;S.today.xp+=gain;save()}}
- if(!isDone(f)){S.today.done.push(f);S.pos[f]=S.today.start[f]+1;S.read=(S.read||0)+1;S.xp+=gain;S.today.xp+=gain;markDay();save()}
- phase="fed";setFoot(ok?"good":"bad",msg,extra?"Next part":"Continue");if(extra)second("Finish");bar();render();lgo.focus({preventScroll:true});
+ if(!isDone(f)){S.today.done.push(f);S.pos[f]=S.today.start[f]+T;S.today.rd={...(S.today.rd||{}),[f]:T};S.read=(S.read||0)+T;S.xp+=gain;S.today.xp+=gain;markDay();save()}
+ phase="fed";setFoot(ok?"good":"bad",`${msg} ${qs.length>1?`${score} of ${qs.length} right. `:""}+${gain} XP`,extra?"Next part":"Continue");if(extra)second("Finish");bar();render();lgo.focus({preventScroll:true});
 };
+/* ---------- bonus review once the day is done ---------- */
+const startBonus=async()=>{bonus=true;extra=false;review=false;cur=null;phase="wait";fresh1();
+ lin.innerHTML=`<p class="ref">Getting your review ready</p>`;setFoot("","","Continue",false);$("lbody").scrollTop=0;
+ const P=picks().filter(isDone),r=rnd(hash(S.today.d+"bonus")),pool=[];
+ try{for(const f of P){const T=(S.today.rd&&S.today.rd[f])||1;for(let k=0;k<T;k++){const i=(S.today.start[f]+k)%M[f].n;pool.push({f,i,it:await getItem(f,i)})}}}
+ catch(e){lin.innerHTML=`<p class="ref">The review could not load. Check your connection and try again.</p>`;phase="bonusRetry";setFoot("","","Try again");return}
+ if(!bonus)return;
+ const out=[],seen=new Set(),order=mix(pool,r);
+ for(let j=0;j<order.length*3&&out.length<5;j++){const g=order[j%order.length];
+  let x=null;if(P.length>1&&r()<.4)x=whichBook(g.f,g.it,r,P);
+  if(!x){const y=await ask1(g.f,g.i,g.it,S.today.d+"bonus"+j).catch(()=>null);x=y}
+  if(!x)continue;const k=flat(x.q+" "+(x.quote||"")+" "+x.a);if(seen.has(k))continue;seen.add(k);out.push(x)}
+ if(!bonus)return;qs=out;qi=0;score=0;
+ if(!qs.length){S.today.rev=true;save();bonus=false;showDone();return}
+ showQ()};
+const endBonus=()=>{const g=5*score;S.today.rev=true;S.revs=(S.revs||0)+1;S.xp+=g;S.today.xp+=g;save();bar();render();return g};
 const nextStep=()=>{
+ fresh1();
  if(extra){showRead(cur);return}
  queue=queue.filter(f=>!isDone(f));
  if(!queue.length){showDone();return}
@@ -803,15 +898,17 @@ const showDone=()=>{
  <h2>${all?(S.sg&&st>=S.sg?`You reached your ${S.sg} day goal!`:st>1?st+" day streak!":"Streak started!"):"Nice reading"}</h2>
  <p>${all?(goal()===1?"You finished today's reading.":`You finished all ${goal()} of today's readings.`)+(S.sg>st?` ${S.sg-st} more day${S.sg-st===1?"":"s"} to reach your goal of ${S.sg}.`:" Tomorrow picks up right where you stopped."):`${doneN()} of ${goal()} read today. Finish the rest to keep your streak.`}</p>
  <div class="stats"><div class="stat"><b>${S.today.xp}</b><span>XP today</span></div><div class="stat"><b>${doneN()} of ${goal()}</b><span>read today</span></div><div class="stat"><b>${st}</b><span>day streak</span></div></div></div>`;
- setFoot("","","Done");if(all)second("Keep reading");
+ const rv=all&&!S.today.rev;if(rv)phase="endrev";
+ if(rv)lin.querySelector(".done-screen p").insertAdjacentHTML("beforeend"," Want a bonus? Answer 5 more questions about what you read today for extra XP.");
+ setFoot("","",rv?"Bonus review":"Done");if(all)second("Keep reading");
 };
 const open=f=>{
- rollover();lastFocus=document.activeElement;review=!!(f&&isDone(f));extra=false;
+ rollover();lastFocus=document.activeElement;review=!!(f&&isDone(f));extra=false;bonus=false;fresh1();
  queue=picks().filter(x=>!isDone(x));if(f&&!review)queue=[f,...queue.filter(x=>x!==f)];
  L.classList.add("on");document.body.style.overflow="hidden";bar();
  if(review)showRead(f);else if(queue.length)showRead(queue[0]);else showDone();
 };
-const close=()=>{L.classList.remove("on");document.body.style.overflow="";cur=null;render();lastFocus?.focus?.({preventScroll:true});
+const close=()=>{bonus=false;L.classList.remove("on");document.body.style.overflow="";cur=null;render();lastFocus?.focus?.({preventScroll:true});
  /* ask for a goal after the first reading, and again once a goal is reached */
  if(!review&&S.today.done.length&&(!S.sgAt||(S.sg&&S.sgNo!==S.sg&&streak()>=S.sg)))askGoal()};
 /* ---------- streak goal ---------- */
@@ -830,7 +927,7 @@ sgD.addEventListener("cancel",sgLater);
 $("sgX").onclick=()=>{sgLater();sgD.close()};
 $("sgGo").onclick=()=>{const v=sgD.querySelector("input:checked");if(!v)return;S.sg=+v.value;S.sgAt=Date.now();save();sgD.close();render()};
 $("goalB").onclick=()=>askGoal();
-const readMore=f=>{review=false;extra=true;if(!L.classList.contains("on")){lastFocus=document.activeElement;L.classList.add("on");document.body.style.overflow="hidden"}bar();showRead(f)};
+const readMore=f=>{review=false;extra=true;bonus=false;fresh1();if(!L.classList.contains("on")){lastFocus=document.activeElement;L.classList.add("on");document.body.style.overflow="hidden"}bar();showRead(f)};
 const moreD=$("moreD");
 const askMore=()=>{const P=picks();if(P.length===1){readMore(P[0]);return}
  $("mrL").innerHTML=P.map(f=>`<button type="button" data-f="${f}"><i>${icon(f)}</i><span><b>${E(M[f].src)}</b><small id="mr-${f}">Part ${((S.pos[f]||0)%M[f].n+1).toLocaleString("en-US")} of ${M[f].n.toLocaleString("en-US")}</small></span></button>`).join("");
@@ -838,11 +935,14 @@ const askMore=()=>{const P=picks();if(P.length===1){readMore(P[0]);return}
  moreD.showModal();moreD.scrollTop=0};
 $("mrX").onclick=()=>moreD.close();
 $("mrL").onclick=e=>{const b=e.target.closest("button");if(!b)return;moreD.close();readMore(b.dataset.f)};
-$("lgo2").addEventListener("click",()=>{if(phase==="end"){if(picks().length===1)readMore(picks()[0]);else{close();if(!sgD.open)askMore()}return}close()});
+$("lgo2").addEventListener("click",()=>{if(phase==="end"||phase==="endrev"){if(picks().length===1)readMore(picks()[0]);else{close();if(!sgD.open)askMore()}return}close()});
 lgo.addEventListener("click",()=>{
  if(phase==="end")return close();
+ if(phase==="endrev"||phase==="bonusRetry")return startBonus();
+ if(phase==="bonusEnd"){bonus=false;return showDone()}
+ if(phase==="next"){qi++;return showQ()}
  if(review&&phase==="read")return readMore(cur);
- if(phase==="read")return showQuiz();
+ if(phase==="read"){if(pk<tparts()-1){pk++;return showRead(cur)}return showQuiz()}
  if(phase==="retry")return showRead(cur);
  if(phase==="fed")return nextStep();
 });
@@ -851,8 +951,13 @@ lin.addEventListener("click",e=>{
  const ans=lin.dataset.ans,ok=b.dataset.i===ans;
  lin.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.i===ans)x.classList.add("ok")});
  if(!ok)b.classList.add("no");
- finish(ok,ok?"Correct! +15 XP":"Not quite. The right answer is marked. +10 XP");
+ if(ok)score++;
+ const msg=ok?"Correct!":"Not quite. The right answer is marked.";
+ if(qi<qs.length-1){phase="next";setFoot(ok?"good":"bad",msg+(bonus?(ok?" +5 XP":""):""),"Next question");lgo.focus({preventScroll:true});return}
+ if(bonus){const g=endBonus();phase="bonusEnd";setFoot(ok?"good":"bad",`${msg} Review done: ${score} of ${qs.length} right, +${g} XP`,"See results");lgo.focus({preventScroll:true});return}
+ finish(ok,msg);
 });
+$("plen").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;S.parts=+b.dataset.p;S.partsAt=Date.now();save();render()});
 $("lx").addEventListener("click",close);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&L.classList.contains("on"))close()});
 const start=()=>{rollover();allDone()?askMore():open()};
@@ -891,7 +996,35 @@ const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s
 let FBX=null;
 const curStreak=p=>{if(!p)return 0;const t=day(),y=new Date();y.setDate(y.getDate()-1);return(p.lastFull===t||p.lastFull===day(y))?(p.streak|0):0};
 const myProfile=()=>{const full=Object.keys(S.days).filter(d=>S.days[d]>=N).sort();
- return{name:A.profile?.name||"",xp:S.xp|0,streak:streak(),longest:longest(),lastFull:full[full.length-1]||"",parts:S.read|0,days:full.length,updated:Date.now()}};
+ return{name:A.profile?.name||"",xp:S.xp|0,streak:streak(),longest:longest(),lastFull:full[full.length-1]||"",parts:S.read|0,days:full.length,av:look(),updated:Date.now()}};
+/* ---------- profile pictures ----------
+   The photo stays in the reader's private progress record: only they see it.
+   The look (a colour and a symbol) is on the public profile, so the leaderboard can show it. */
+const COLS=[["#111111","#ffffff"],["#ffc21a","#111111"],["#d4372a","#ffffff"],["#1f6feb","#ffffff"],["#0f8f87","#ffffff"],["#7a3db8","#ffffff"],["#2b8a3e","#ffffff"],["#c2185b","#ffffff"]];
+const LOOKS=["initial","flame",...ORDER];
+const ICB={book:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1 0-4h10V6a1 1 0 0 0-1-1H7v10H5z"/></svg>`,
+ star:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`,
+ check:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zm-1.5 14.6l-4.2-4.2 1.4-1.4 2.8 2.8 5.8-5.8 1.4 1.4z"/></svg>`,
+ flame:`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flame"/></svg>`};
+const safePic=p=>typeof p==="string"&&p.length<200000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)?p:"";
+const lookOf=a=>{a=a||{};return{c:Number.isInteger(a.c)&&COLS[a.c]?a.c:0,s:LOOKS.includes(a.s)?a.s:"initial"}};
+const look=()=>lookOf(S.av);
+const avatar=(lk,name,pic,cls="")=>{pic=safePic(pic);if(pic)return `<span class="av ${cls}"><img src="${pic}" alt=""></span>`;
+ const l=lookOf(lk),[bg,fg]=COLS[l.c],ch=(String(name||"").trim()[0]||"R").toUpperCase();
+ const inner=l.s==="initial"?E(ch):l.s==="flame"?ICB.flame:icon(l.s);
+ return `<span class="av ${cls}"><span style="background:${bg};color:${fg};--hole:${bg}">${inner}</span></span>`};
+const myAv=(cls="")=>avatar(S.av,A.profile?.name||"Reader",S.pic,cls);
+const drawMe=()=>{if(!acct||acct.hidden||!A.user)return;acct.classList.add("has");acct.innerHTML=myAv()+`<span class="nm">${E(A.profile?.name||"Profile")}</span>`};
+const setLook=p=>{S.av={...look(),...p};S.picAt=Date.now();save();drawAccount();drawBoard()};
+const setPic=v=>{S.pic=v;S.picAt=Date.now();save();drawAccount();drawBoard()};
+const pickPhoto=file=>{const er=t=>{const m=$("perr");if(m)m.textContent=t};
+ if(!file||!/^image\//.test(file.type||"image/")){er("Please pick a picture file.");return}
+ er("Loading your photo");
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{const z=192,c=document.createElement("canvas");c.width=c.height=z;const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(w,h);
+  c.getContext("2d").drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,z,z);URL.revokeObjectURL(url);setPic(c.toDataURL("image/jpeg",.85))};
+ img.onerror=()=>{URL.revokeObjectURL(url);er("That picture could not be opened. Try a JPG or PNG.")};
+ img.src=url};
 const cleanName=v=>String(v||"").replace(/\s+/g," ").trim().slice(0,24);
 async function startFirebase(){
  try{
@@ -985,7 +1118,7 @@ function drawBoard(){
  if(A.rows===null){board.innerHTML=`<li class="empty">Loading the leaderboard</li>`;return}
  if(!A.rows.length){board.innerHTML=`<li class="empty">${A.boardErr?"The leaderboard could not load. Try again later.":A.board==="streak"?"No one has a streak going right now. Finish today's reading to take first place.":"No readers yet. Sign in and finish a reading to take first place."}</li>`;return}
  const me=A.user&&A.user.uid;
- board.innerHTML=A.rows.map((r,i)=>`<li class="${r.id===me?"me":""}"><span class="rk">${i+1}</span><b>${E(cleanName(r.name)||"Reader")}${r.id===me?" (you)":""}</b><span class="v">${A.board==="xp"?(r.xp|0).toLocaleString("en-US")+" XP":(r.cur|0)+" day"+((r.cur|0)===1?"":"s")}</span></li>`).join("");
+ board.innerHTML=A.rows.map((r,i)=>`<li class="${r.id===me?"me":""}"><span class="rk">${i+1}</span>${r.id===me?myAv():avatar(r.av,cleanName(r.name)||"Reader","")}<b>${E(cleanName(r.name)||"Reader")}${r.id===me?" (you)":""}</b><span class="v">${A.board==="xp"?(r.xp|0).toLocaleString("en-US")+" XP":(r.cur|0)+" day"+((r.cur|0)===1?"":"s")}</span></li>`).join("");
 }
 function drawAccount(){
  if(!acct)return;
@@ -993,7 +1126,7 @@ function drawAccount(){
  $("wErr").textContent=A.err;$("wSign").hidden=!!A.user||(!FBX&&!!A.err);
  acct.hidden=false;
  const u=A.user;
- acct.textContent=u?(A.profile?.name||"Profile"):"Sign in";
+ acct.classList.remove("has");acct.textContent=u?(A.profile?.name||"Profile"):"Sign in";if(u)drawMe();
  acct.onclick=()=>{if(u)goTab("profile");else signIn()};
  if(!u){
   pbody.innerHTML=`<h2>Your profile</h2><p class="lede">Sign in with your Google account to keep your streak on every device, choose a name for the leaderboard, and see your stats.</p>
@@ -1001,17 +1134,34 @@ function drawAccount(){
   <p class="save">Only the name you choose, your streak and your XP are shown to other people. Your Google email and photo are never shown.</p>`;
   $("pSign").onclick=signIn;return}
  const p=myProfile(),since=A.profile?.since?new Date(A.profile.since).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}):"today";
- pbody.innerHTML=`<h2>${E(A.profile?.name||"Your profile")}</h2><p class="lede">Reading since ${E(since)}. Signed in with Google.</p>
+ const pic=safePic(S.pic),l=look(),lg=Math.max(p.longest,p.streak),bk=Math.min(100,Math.floor(Math.max(0,...ORDER.map(f=>(S.pos[f]||0)/M[f].n))*100));
+ const AC=[["First steps","Finish your first reading",p.parts?1:0,1,"book"],["Full day","Finish every book you chose in one day",p.days?1:0,1,"check"],
+  ["On fire","Reach a 7 day streak",lg,7,"flame"],["Unstoppable","Reach a 30 day streak",lg,30,"flame"],
+  ["Scholar","Earn 1,000 XP",p.xp,1000,"star"],["Sage","Earn 10,000 XP",p.xp,10000,"star"],
+  ["Reviewer","Finish 10 bonus reviews",S.revs||0,10,"check"],["Bookworm","Read a whole holy book from start to end",bk,100,"book"]];
+ const fmt=n=>Number(n).toLocaleString("en-US");
+ pbody.innerHTML=`<div class="phead">${myAv("big")}<div><h2>${E(A.profile?.name||"Your profile")}</h2><p class="lede">Reading since ${E(since)}. Signed in with Google.</p>
+ <div class="pbtns"><label class="out pupl">${pic?"Change photo":"Add a photo"}<input type="file" id="pfile" accept="image/*" class="vh"></label>${pic?`<button class="out" id="pdel" type="button">Remove photo</button>`:""}</div>
+ <p class="perr" id="perr" role="status">${pic?"Only you can see your photo. Other readers see your look on the leaderboard.":""}</p></div></div>
  <div class="stats six"><div class="stat"><b>${p.streak}</b><span>current streak</span></div><div class="stat"><b>${p.longest}</b><span>longest streak</span></div><div class="stat"><b>${p.xp.toLocaleString("en-US")}</b><span>total XP</span></div><div class="stat"><b>${p.parts.toLocaleString("en-US")}</b><span>parts read</span></div><div class="stat"><b>${p.days}</b><span>full days</span></div><div class="stat"><b>${doneN()} of ${goal()}</b><span>read today</span></div></div>
+ <h3>Pick a look</h3><p class="save" style="margin-top:0">This is what other readers see next to your name on the leaderboard.${pic?" Your photo shows instead on your own screens.":""}</p>
+ <div class="looks" role="group" aria-label="Colour">${COLS.map(([c],i)=>`<button class="sw" type="button" data-c="${i}" aria-label="Colour ${i+1}" aria-pressed="${i===l.c}" style="background:${c};box-shadow:inset 0 0 0 1px var(--rule)"></button>`).join("")}</div>
+ <div class="looks" role="group" aria-label="Symbol" style="margin-top:10px">${LOOKS.map(s=>`<button class="sy" type="button" data-s="${s}" aria-label="${s==="initial"?"First letter of your name":s==="flame"?"Flame":E(NAME[s])}" aria-pressed="${s===l.s}" style="background:${COLS[l.c][0]};color:${COLS[l.c][1]};--hole:${COLS[l.c][0]}">${s==="initial"?E((A.profile?.name||"R").trim()[0]?.toUpperCase()||"R"):s==="flame"?ICB.flame:icon(s)}</button>`).join("")}</div>
+ <h3>Achievements</h3>
+ <div class="achs">${AC.map(([n,d,v,t,ic])=>{const ok=v>=t;return `<div class="ach${ok?" got":""}"><i>${ICB[ic]}</i><div><b>${E(n)}</b><small>${E(d)}</small><div class="pbar"><span style="width:${Math.min(100,v/t*100).toFixed(1)}%"></span></div><small>${ok?"Unlocked":t===100&&ic==="book"?v+"% of a book":fmt(Math.min(v,t))+" of "+fmt(t)}</small></div></div>`}).join("")}</div>
  <form id="nameF" class="nameF"><label for="pname">Name on the leaderboard</label><div><input id="pname" maxlength="24" autocomplete="nickname" value="${E(A.profile?.name||"")}"><button class="go" type="submit">Save name</button></div><p class="save" id="nameMsg" aria-live="polite">2 to 24 characters. Please keep it friendly.</p></form>
  <p class="lede" style="margin:20px 0 0">Your faith: <b>${E(faithName()||"not answered")}</b> <button class="goto" id="pFaith" type="button">Change</button></p><p class="save" style="margin-top:0">Other readers never see this.</p>
  <button class="out" id="pOut" type="button">Sign out</button> <button class="out" id="pDel" type="button">Delete account</button>
  <p class="save" id="delMsg" aria-live="polite"></p><p class="save"><a href="privacy.html">Privacy policy</a></p>`;
  $("nameF").onsubmit=async e=>{e.preventDefault();const v=cleanName($("pname").value);
   if(v.length<2){$("nameMsg").textContent="Please use at least 2 characters.";return}
-  try{await FBX.db.collection("profiles").doc(A.user.uid).set({name:v,...myProfile(),name:v},{merge:true});A.profile={...A.profile,name:v};$("nameMsg").textContent="Saved.";acct.textContent=v;loadBoard()}
+  try{await FBX.db.collection("profiles").doc(A.user.uid).set({name:v,...myProfile(),name:v},{merge:true});A.profile={...A.profile,name:v};$("nameMsg").textContent="Saved.";drawMe();loadBoard()}
   catch(x){$("nameMsg").textContent="Could not save right now. Try again."}};
  $("pOut").onclick=signOut;
+ $("pfile").onchange=e=>pickPhoto(e.target.files[0]);
+ if($("pdel"))$("pdel").onclick=()=>setPic("");
+ pbody.querySelectorAll(".sw").forEach(b=>b.onclick=()=>setLook({c:+b.dataset.c}));
+ pbody.querySelectorAll(".sy").forEach(b=>b.onclick=()=>setLook({s:b.dataset.s}));
  $("pFaith").onclick=()=>ask(true);
  $("pDel").onclick=deleteAccount;
 }
