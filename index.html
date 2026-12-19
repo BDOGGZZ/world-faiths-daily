@@ -213,6 +213,8 @@ footer p{margin:0}
 .lfoot.bad{background:var(--tint);border-color:transparent}
 .fb{font-weight:700;font-size:18px}
 .lfoot .fb{color:var(--ink)}
+.lgo2{margin:0 0 0 auto;min-height:56px}.lgo2[hidden]{display:none}.lgo2:not([hidden])+.lgo{margin-left:0;min-width:150px}
+@media(max-width:480px){.lfoot .fb{flex:1 1 100%}.lfoot .fb:empty{display:none}.lgo2:not([hidden]){margin:0}.lgo2:not([hidden])+.lgo{flex:1}}
 .lgo{margin:0 0 0 auto;width:auto;min-width:180px;padding:14px 26px}
 .done-screen{text-align:center;padding-top:6vh}
 .done-screen .big{width:120px;height:120px;margin:0 auto 10px;color:var(--yel)}
@@ -226,6 +228,7 @@ header .acctb{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid
 .pick{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding-bottom:0}.pick .out{margin-top:8px}
 .pkl{display:grid;gap:8px;margin-top:14px}
 .pkl label{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--rule);border-radius:14px;cursor:pointer}
+.pkl button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:2px solid var(--rule);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.pkl button:hover{border-color:var(--yel);background:var(--pale)}.pkl button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 .pkl label:has(:checked){border-color:var(--yel);background:var(--pale)}.pkl label:focus-within{outline:3px solid var(--ink);outline-offset:1px}
 .pkl input{width:22px;height:22px;flex:none;accent-color:var(--yel);margin:0}
 .pkl i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--tile);color:#fff;--hole:var(--tile);padding:8px}.pkl svg{display:block;width:100%;height:100%}
@@ -269,6 +272,7 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 .err{color:var(--ink);font-weight:700;margin-top:10px}
 @media(max-width:600px){.stats.six{grid-template-columns:repeat(2,minmax(0,1fr))}header .acctb{padding:0 12px}}
 /* tabs and welcome page */
+.dayok{margin:20px 0 -6px;font-weight:700}
 .goalb{display:block;width:100%;margin-top:18px;padding:14px 16px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .goalb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .goalb span{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.goalb u{font-size:14px;font-weight:700;flex:none}
@@ -337,6 +341,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
    </div>
    <div class="week" id="week" aria-label="Last seven days"></div>
    <button class="goalb" id="goalB" type="button"></button>
+   <p class="dayok" id="dayok" hidden>Today is done. Your streak is safe.</p>
    <button class="go" id="go" type="button">Start today's reading</button>
    <button class="out pickb" id="toBooks" type="button">Choose your books</button>
    <button class="out pickb" id="remB" type="button" hidden>Remind me every day</button>
@@ -542,6 +547,7 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 <dialog class="getapp pick" id="askD" aria-labelledby="akT"><p class="save" id="akS"></p><h2 id="akT" tabindex="-1"></h2><p class="save" id="akP"></p><button class="out" id="akAll" type="button">Select all</button><div class="pkl" id="akList"></div><div class="pkf"><button class="out" id="akL" type="button"></button><button class="go" id="akR" type="button"></button></div></dialog>
 <dialog class="getapp pick" id="pickD" aria-labelledby="pkT"><h2 id="pkT">Choose your books</h2><p class="save">Your place in every book is kept, so you can change this any time.</p><button class="out" id="pkAll" type="button">Select all</button><div class="pkl" id="pkList"></div><div class="pkf"><button class="out" id="pkX" type="button">Cancel</button><button class="go" id="pkSave" type="button">Save</button></div></dialog>
 <dialog class="getapp" id="goD" aria-labelledby="goT"><h2 id="goT"></h2><div class="gof"><label><span id="goAl">Book</span><select id="goA"></select></label><label id="goBw"><span>Chapter</span><select id="goB"></select></label></div><p class="save" id="goN"></p><div class="pkf"><button class="out" id="goX" type="button">Cancel</button><button class="go" id="goS" type="button">Read from here</button></div></dialog>
+<dialog class="getapp pick" id="moreD" aria-labelledby="mrT"><h2 id="mrT">Keep reading</h2><p class="save">Today is done and your streak is safe. Pick a book to carry on from where you are. Extra parts earn XP too.</p><div class="pkl" id="mrL"></div><div class="pkf"><button class="out" id="mrX" type="button">Close</button></div></dialog>
 <dialog class="getapp pick" id="sgD" aria-labelledby="sgT"><svg class="sgf" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flame"/></svg><h2 id="sgT"></h2><p class="save" id="sgP"></p><div class="pkl" id="sgL"></div><div class="pkf"><button class="out" id="sgX" type="button">Not now</button><button class="go" id="sgGo" type="button">Set my goal</button></div></dialog>
 <dialog class="getapp" id="remD" aria-labelledby="rmT"><h2 id="rmT">Daily reminder</h2><p class="save" id="rmP"></p><div class="gof" id="rmF"><label><span>Remind me at</span><select id="rmS"></select></label></div><p class="save" id="rmM" aria-live="polite"></p><button class="out" id="rmOff" type="button" hidden>Turn off reminders</button><div class="pkf"><button class="out" id="rmX" type="button">Close</button><button class="go" id="rmGo" type="button"></button></div></dialog>
 <dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
@@ -584,7 +590,7 @@ addEventListener("touchend",e=>{if(!s)return;const t=e.changedTouches[0],dx=t.cl
 <div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Daily reading">
  <div class="ltop"><button class="x" id="lx" type="button" aria-label="Close">&times;</button><div class="bar10" aria-hidden="true"><span id="lbar"></span></div><span class="lxp" id="lxp"></span></div>
  <div class="lbody" id="lbody"><div id="lin"></div></div>
- <div class="lfoot" id="lfoot"><div><span class="fb" id="fb" aria-live="polite"></span><button class="go lgo" id="lgo" type="button">I've read it</button></div></div>
+ <div class="lfoot" id="lfoot"><div><span class="fb" id="fb" aria-live="polite"></span><button class="out lgo2" id="lgo2" type="button" hidden></button><button class="go lgo" id="lgo" type="button">I've read it</button></div></div>
 </div>
 <script>
 {
@@ -720,8 +726,9 @@ const render=()=>{
  const T=S.sg||0;
  $("goalB").innerHTML=!T?`<span><b>Set a streak goal</b><u>Choose</u></span>`:`<span><b>${st>=T?`You reached your ${T} day goal!`:`Streak goal: ${st} of ${T} days`}</b><u>${st>=T?"New goal":"Change"}</u></span><i><em style="width:${Math.min(100,st/T*100).toFixed(1)}%"></em></i>`;
  const g=$("go"),h=$("heroGo");
- if(done>=G){g.disabled=true;g.textContent="All done today. Come back tomorrow";h.textContent="Today's reading is done"}
+ if(done>=G){g.disabled=false;g.textContent="Keep reading";h.textContent="Keep reading"}
  else{g.disabled=false;g.textContent=done?`Continue: ${done} of ${G} read`:"Start today's reading";h.textContent=done?"Continue today's reading":"Start today's reading"}
+ $("dayok").hidden=done<G;
  const nx=P.find(f=>!isDone(f));
  $("path").innerHTML=P.map(f=>`<li><button class="node${isDone(f)?" done":""}${f===nx?" next":""}" data-f="${f}"><i>${icon(f)}</i><span><b>${E(NAME[f])}</b><small id="ref-${f}">${E(M[f].src)}</small></span></button></li>`).join("");
  P.forEach(f=>getItem(f,idx(f)).then(it=>{const el=$("ref-"+f);if(el)el.textContent=it.r}).catch(()=>{}));
@@ -732,22 +739,25 @@ const render=()=>{
 
 /* ---------- lesson ---------- */
 const L=$("lesson"),lin=$("lin"),foot=$("lfoot"),lgo=$("lgo"),fb=$("fb");
-let queue=[],cur=null,phase="",step=null,lastFocus=null,review=false;
+let queue=[],cur=null,phase="",step=null,lastFocus=null,review=false,extra=false;
+/* extra parts read on from the reader's real place, after the day's part */
+const at=f=>extra?(S.pos[f]||0)%M[f].n:idx(f);
+const second=t=>{$("lgo2").hidden=!t;$("lgo2").textContent=t||""};
 const bar=()=>{$("lbar").style.width=(doneN()/goal()*100)+"%";$("lxp").textContent="+"+S.today.xp+" XP today"};
-const setFoot=(cls,msg,btn,show=true)=>{foot.className="lfoot"+(cls?" "+cls:"");fb.textContent=msg;lgo.textContent=btn;lgo.hidden=!show};
+const setFoot=(cls,msg,btn,show=true)=>{second("");foot.className="lfoot"+(cls?" "+cls:"");fb.textContent=msg;lgo.textContent=btn;lgo.hidden=!show};
 const showRead=async f=>{
  cur=f;phase="read";lin.innerHTML=`<p class="ref">Loading the reading</p>`;setFoot("","", "I've read it",false);$("lbody").scrollTop=0;
- let it;try{it=await getItem(f,idx(f))}catch(e){lin.innerHTML=`<p class="ref">This reading could not load. Check your connection and try again.</p>`;setFoot("","","Try again");phase="retry";return}
+ let it;try{it=await getItem(f,at(f))}catch(e){lin.innerHTML=`<p class="ref">This reading could not load. Check your connection and try again.</p>`;setFoot("","","Try again");phase="retry";return}
  if(cur!==f)return;step=it;
  const body=it.v?it.v.map(([n,t])=>`<p><sup>${E(n)}</sup>${E(t)}</p>`).join(""):it.p.map(t=>`<p>${E(t)}</p>`).join("");
- lin.innerHTML=`<div class="lhead"><i>${icon(f)}</i><div><h2>${E(NAME[f])}</h2><p>${E(M[f].src)}${round(f)>1?`, reading through again (round ${round(f)})`:""}</p></div></div>
+ lin.innerHTML=`<div class="lhead"><i>${icon(f)}</i><div><h2>${E(NAME[f])}</h2><p>${E(M[f].src)}${extra?", extra reading":round(f)>1?`, reading through again (round ${round(f)})`:""}</p></div></div>
  <p class="ref">${E(it.r)}</p><div class="passage${it.poem?" poem":""}">${body}</div>
  <p class="tr">${E(M[f].tr)}.${it.retold?" These are summaries of the teaching, not a word for word translation.":""}</p>`;
- if(review)setFoot("","Already read today","Close");else setFoot("","","I've read it");
+ if(review){setFoot("","Already read today","Read the next part");second("Close")}else setFoot("","","I've read it");
  lgo.focus({preventScroll:true});
 };
 const showQuiz=()=>{
- const q=quiz(step,S.today.d+cur);
+ const q=quiz(step,S.today.d+cur+(extra?S.pos[cur]:""));
  if(!q){finish(true,"Reading complete. +10 XP");return}
  phase="quiz";
  lin.innerHTML=`<div class="quiz"><h3>Fill in the missing word</h3><p class="qs">${E(q.before)}<em>?</em>${E(q.after)}</p><div class="opts">${q.opts.map(o=>`<button class="opt" data-o="${E(o)}">${E(o)}</button>`).join("")}</div></div>`;
@@ -755,11 +765,13 @@ const showQuiz=()=>{
  lin.querySelector(".opt").focus({preventScroll:true});
 };
 const finish=(ok,msg)=>{
- const f=cur;
- if(!isDone(f)){const gain=ok?15:10;S.today.done.push(f);S.pos[f]=S.today.start[f]+1;S.read=(S.read||0)+1;S.xp+=gain;S.today.xp+=gain;markDay();save()}
- phase="fed";setFoot(ok?"good":"bad",msg,"Continue");bar();render();lgo.focus({preventScroll:true});
+ const f=cur,gain=ok?15:10;
+ if(extra){rollover();if(isDone(f)){S.pos[f]=(S.pos[f]||0)+1;S.read=(S.read||0)+1;S.xp+=gain;S.today.xp+=gain;save()}}
+ if(!isDone(f)){S.today.done.push(f);S.pos[f]=S.today.start[f]+1;S.read=(S.read||0)+1;S.xp+=gain;S.today.xp+=gain;markDay();save()}
+ phase="fed";setFoot(ok?"good":"bad",msg,extra?"Next part":"Continue");if(extra)second("Finish");bar();render();lgo.focus({preventScroll:true});
 };
 const nextStep=()=>{
+ if(extra){showRead(cur);return}
  queue=queue.filter(f=>!isDone(f));
  if(!queue.length){showDone();return}
  showRead(queue[0]);
@@ -770,10 +782,10 @@ const showDone=()=>{
  <h2>${all?(S.sg&&st>=S.sg?`You reached your ${S.sg} day goal!`:st>1?st+" day streak!":"Streak started!"):"Nice reading"}</h2>
  <p>${all?(goal()===1?"You finished today's reading.":`You finished all ${goal()} of today's readings.`)+(S.sg>st?` ${S.sg-st} more day${S.sg-st===1?"":"s"} to reach your goal of ${S.sg}.`:" Tomorrow picks up right where you stopped."):`${doneN()} of ${goal()} read today. Finish the rest to keep your streak.`}</p>
  <div class="stats"><div class="stat"><b>${S.today.xp}</b><span>XP today</span></div><div class="stat"><b>${doneN()} of ${goal()}</b><span>read today</span></div><div class="stat"><b>${st}</b><span>day streak</span></div></div></div>`;
- setFoot("","","Done");
+ setFoot("","","Done");if(all)second("Keep reading");
 };
 const open=f=>{
- rollover();lastFocus=document.activeElement;review=!!(f&&isDone(f));
+ rollover();lastFocus=document.activeElement;review=!!(f&&isDone(f));extra=false;
  queue=picks().filter(x=>!isDone(x));if(f&&!review)queue=[f,...queue.filter(x=>x!==f)];
  L.classList.add("on");document.body.style.overflow="hidden";bar();
  if(review)showRead(f);else if(queue.length)showRead(queue[0]);else showDone();
@@ -797,8 +809,18 @@ sgD.addEventListener("cancel",sgLater);
 $("sgX").onclick=()=>{sgLater();sgD.close()};
 $("sgGo").onclick=()=>{const v=sgD.querySelector("input:checked");if(!v)return;S.sg=+v.value;S.sgAt=Date.now();save();sgD.close();render()};
 $("goalB").onclick=()=>askGoal();
+const readMore=f=>{review=false;extra=true;if(!L.classList.contains("on")){lastFocus=document.activeElement;L.classList.add("on");document.body.style.overflow="hidden"}bar();showRead(f)};
+const moreD=$("moreD");
+const askMore=()=>{const P=picks();if(P.length===1){readMore(P[0]);return}
+ $("mrL").innerHTML=P.map(f=>`<button type="button" data-f="${f}"><i>${icon(f)}</i><span><b>${E(M[f].src)}</b><small id="mr-${f}">Part ${((S.pos[f]||0)%M[f].n+1).toLocaleString("en-US")} of ${M[f].n.toLocaleString("en-US")}</small></span></button>`).join("");
+ P.forEach(f=>getItem(f,(S.pos[f]||0)%M[f].n).then(it=>{const e=$("mr-"+f);if(e)e.textContent="Next: "+it.r}).catch(()=>{}));
+ moreD.showModal();moreD.scrollTop=0};
+$("mrX").onclick=()=>moreD.close();
+$("mrL").onclick=e=>{const b=e.target.closest("button");if(!b)return;moreD.close();readMore(b.dataset.f)};
+$("lgo2").addEventListener("click",()=>{if(phase==="end"){if(picks().length===1)readMore(picks()[0]);else{close();if(!sgD.open)askMore()}return}close()});
 lgo.addEventListener("click",()=>{
- if(review||phase==="end")return close();
+ if(phase==="end")return close();
+ if(review&&phase==="read")return readMore(cur);
  if(phase==="read")return showQuiz();
  if(phase==="retry")return showRead(cur);
  if(phase==="fed")return nextStep();
@@ -812,8 +834,9 @@ lin.addEventListener("click",e=>{
 });
 $("lx").addEventListener("click",close);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&L.classList.contains("on"))close()});
-$("go").addEventListener("click",()=>open());
-$("heroGo").addEventListener("click",()=>open());
+const start=()=>{rollover();allDone()?askMore():open()};
+$("go").addEventListener("click",start);
+$("heroGo").addEventListener("click",start);
 /* ---------- going to a place in a book ---------- */
 {const d=$("goD"),a=$("goA"),b=$("goB");let f=null,T=null,toc=null;
 const opt=(l,v)=>l.map((x,i)=>`<option value="${i}"${i===v?" selected":""}>${E(x)}</option>`).join("");
@@ -823,7 +846,7 @@ $("trk").addEventListener("click",async e=>{const x=e.target.closest(".goto");if
  try{toc=toc||await fetch("r/toc.json").then(r=>{if(!r.ok)throw 0;return r.json()})}catch(_){alert("The list could not load. Check your connection and try again.");return}
  T=toc[f];const p=(S.pos[f]||0)%M[f].n,i=last(T.map(t=>t[1]),p);
  $("goT").textContent=M[f].src;$("goAl").textContent=T[0][2]?"Book":"Section";a.innerHTML=opt(T.map(t=>t[0]),i);chapters(p);
- $("goN").textContent=isDone(f)?"You have read this one today, so your new place starts tomorrow.":"Today's reading will start here and carry on in order.";d.showModal()});
+ $("goN").textContent=isDone(f)?"Your daily part starts here tomorrow. To read it now, tap this book on the Today tab, then Read the next part.":"Today's reading will start here and carry on in order.";d.showModal()});
 a.onchange=()=>chapters();
 $("goX").onclick=()=>d.close();
 $("goS").onclick=()=>{const t=T[a.value],i=t[2]?t[2][b.value]:t[1],n=M[f].n;
