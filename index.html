@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World religions and scriptures</title>
-<meta name="claude:search" content="An illustrated guide and daily reading app for ten major world religions: Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, the Bahá'í Faith, Jainism and Shinto. Each day you read one short part of each faith's scripture, answer a question about what you read, earn XP and keep a streak, like a language learning app. Also covers core beliefs, holy books, a followers chart and a timeline on a black and white page with yellow accents.">
+<meta name="claude:search" content="An illustrated guide and daily reading app for eleven major world religions: Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, Confucianism, the Bahá'í Faith, Jainism and Shinto. Each day you read one short part of each faith's scripture, answer a question about what you read, earn XP and keep a streak, like a language learning app. Also covers core beliefs, holy books, a followers chart and a timeline on a black and white page with yellow accents.">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icons/icon-192.png?v=2">
@@ -175,6 +175,8 @@ footer p{margin:0}
 .trk .bg span{display:block;height:100%;background:var(--yel);min-width:3px}
 .trk small{grid-column:2;color:var(--soft);font-size:13px;margin-top:-6px}
 @media(max-width:820px){.daily .wrap{grid-template-columns:minmax(0,1fr)}}
+/* room for eleven names on a phone */
+@media(max-width:560px){.ring .med i{width:44px;margin-inline:auto;padding:9px}.ring .med span{font-size:11px;display:flex;justify-content:center}.ring .core strong{font-size:18px;line-height:1.15}.ring .core span,.ring .core br{display:none}}
 @media(max-width:480px){.path li:nth-child(n){padding-left:0}.path li:nth-child(even){padding-left:10%}.trk{grid-template-columns:6.5em minmax(0,1fr)}}
 
 /* lesson overlay */
@@ -373,6 +375,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   <symbol id="s-sikhism" viewBox="0 0 100 100"><circle cx="50" cy="56" r="21" fill="none" stroke="currentColor" stroke-width="7"/><path fill="currentColor" d="M50 4l6 14-1 52h5v6h-6v14h-8V76h-6v-6h5l-1-52z"/><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M38 90C14 80 8 52 22 30"/><path d="M62 90C86 80 92 52 78 30"/></g><g fill="currentColor"><rect x="30" y="84" width="14" height="7" rx="3" transform="rotate(25 37 87)"/><rect x="56" y="84" width="14" height="7" rx="3" transform="rotate(-25 63 87)"/></g></symbol>
   <symbol id="s-judaism" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><polygon points="50,9 86,71 14,71"/><polygon points="50,91 14,29 86,29"/></g></symbol>
   <symbol id="s-taoism" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="var(--hole)" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M50 10a40 40 0 0 1 0 80a20 20 0 0 1 0-40a20 20 0 0 0 0-40z"/><circle cx="50" cy="30" r="6.5" fill="currentColor"/><circle cx="50" cy="70" r="6.5" fill="var(--hole)"/></symbol>
+  <symbol id="s-confucianism" viewBox="0 0 100 100"><path fill="currentColor" d="M55.4 12.6V78.6Q55.4 82.2 54.4 84.9Q53.5 87.5 50.5 89.1Q47.4 90.7 41.1 91.2Q40.8 88.7 40.3 86.8Q39.8 85 38.6 83.7Q37.3 82.4 35.4 81.6Q33.4 80.7 29.7 80.1V78.9Q29.7 78.9 31.3 79Q33 79.1 35.3 79.2Q37.7 79.4 39.8 79.5Q41.9 79.6 42.7 79.6Q43.9 79.6 44.4 79.1Q44.8 78.7 44.8 77.8V8.8L58.5 10.2Q58.4 11.1 57.7 11.7Q57.1 12.3 55.4 12.6ZM10 34.6H35.2V37.1H10.8ZM31 34.6H30L35.3 29.1L44.6 37.2Q44.2 37.8 43.4 38.1Q42.7 38.4 41.2 38.6Q39.2 47.2 35.3 55.5Q31.4 63.7 25 70.8Q18.6 77.8 8.8 82.9L8 82Q14.8 76.2 19.4 68.4Q24 60.7 26.9 52Q29.7 43.3 31 34.6ZM55.4 21.6Q57.3 32.7 61.1 40.9Q64.8 49.2 69.8 55.2Q74.7 61.2 80.5 65.4Q86.2 69.5 92 72.4L91.6 73.3Q88.4 73.9 86.1 76.5Q83.7 79 82.6 82.6Q76.9 78 72.5 72.5Q68.1 67.1 64.5 60Q61 52.9 58.5 43.6Q56.1 34.2 54.6 22ZM77.9 23.7 90.1 31.4Q89.6 32 88.9 32.3Q88.2 32.7 86.5 32.5Q83.6 34.9 79.7 37.9Q75.7 40.9 71.2 43.8Q66.7 46.7 62.2 49.2L61.4 48.3Q64.4 44.7 67.6 40.2Q70.8 35.7 73.5 31.3Q76.2 26.9 77.9 23.7Z"/></symbol>
   <symbol id="s-bahai" viewBox="0 0 100 100"><polygon id="p-star9" fill="currentColor"/></symbol>
   <symbol id="s-jainism" viewBox="0 0 100 100"><g fill="currentColor"><rect x="30" y="22" width="11" height="42" rx="5.5"/><rect x="42.5" y="12" width="11" height="48" rx="5.5"/><rect x="55" y="14" width="11" height="46" rx="5.5"/><rect x="67.5" y="24" width="11" height="40" rx="5.5"/><rect x="30" y="44" width="48.5" height="46" rx="16"/><rect x="19" y="50" width="11" height="32" rx="5.5" transform="rotate(-32 24.5 66)"/></g><circle cx="54" cy="66" r="11" fill="var(--hole)"/><circle cx="54" cy="66" r="4" fill="currentColor"/></symbol>
   <symbol id="s-shinto" viewBox="0 0 100 100"><g fill="currentColor"><path d="M4 16Q50 28 96 16L94 28Q50 38 6 28z"/><rect x="16" y="40" width="68" height="8" rx="1"/><rect x="24" y="30" width="9" height="64"/><rect x="67" y="30" width="9" height="64"/><rect x="46" y="31" width="8" height="10"/></g></symbol>
@@ -396,7 +399,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
    <p class="lede">Read part of each book you chose, then answer three quick questions. Finish them all to keep your streak.</p>
    <div class="stats">
     <div class="stat" id="st-streak"><b><svg viewBox="0 0 24 24" class="flame" aria-hidden="true"><use href="#s-flame"/></svg><em id="streak" style="font-style:normal">0</em></b><span>day streak</span></div>
-    <div class="stat"><b id="todayN">0 of 10</b><span>read today</span></div>
+    <div class="stat"><b id="todayN">0 of 11</b><span>read today</span></div>
     <div class="stat"><b id="xp">0</b><span>total XP</span></div>
    </div>
    <div class="week" id="week" aria-label="Last seven days"></div>
@@ -450,7 +453,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 <section class="near band" id="near">
  <div class="wrap">
   <h2>Places of worship near you</h2>
-  <p class="lede">Enter a US ZIP code to find the nearest place of worship for each of the ten faiths: a church, mosque, temple, gurdwara, synagogue, Bahá'í centre or shrine.</p>
+  <p class="lede">Enter a US ZIP code to find the nearest place of worship for each of the eleven faiths: a church, mosque, temple, gurdwara, synagogue, Bahá'í centre or shrine.</p>
   <form id="nearF" class="nameF"><label for="zip">ZIP code</label><div><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="For example 85004"><button class="go" type="submit">Find</button></div><p class="save" id="nearMsg" aria-live="polite"></p></form>
   <ol class="nearl" id="nearL"></ol>
   <p class="save">Places come from OpenStreetMap, which volunteers keep up to date, so a place may be missing, closed or moved. Check before you visit. Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Your ZIP code is remembered only on this device.</p>
@@ -459,16 +462,16 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 <section class="hero band">
  <div class="wrap">
   <div>
-   <h1>Ten major world religions and the holy books at their heart</h1>
+   <h1>Eleven major world religions and the holy books at their heart</h1>
    <p>What each faith believes, where it began, and what its sacred scriptures are, from the Bible and the Quran to the Vedas, the Tripitaka and the Guru Granth Sahib. Tap a symbol to go straight to that faith.</p>
    <div class="total">
-    <div><strong>About 5.9 billion</strong><span>people follow one of these ten faiths</span></div>
-    <div><strong>35 holy texts</strong><span>explained across the ten faiths</span></div>
+    <div><strong>About 5.9 billion</strong><span>people follow one of these eleven faiths</span></div>
+    <div><strong>39 holy texts</strong><span>explained across the eleven faiths</span></div>
    </div>
    <button class="cta" id="heroGo" type="button">Start today's reading</button>
   </div>
   <div class="ring" id="ring" role="navigation" aria-label="Choose a religion">
-   <div class="core"><div><strong>Ten faiths</strong><br><span>ordered by number of followers</span></div></div>
+   <div class="core"><div><strong>Eleven faiths</strong><br><span>ordered by number of followers</span></div></div>
   </div>
  </div>
 </section>
@@ -498,7 +501,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  <div class="wrap">
   <h2>About this guide</h2>
   <p>Follower counts are rounded estimates drawn from Pew Research Center figures for 2020 and the World Religion Database. Counts for smaller faiths, and for traditions people practise alongside others, vary widely between sources.</p>
-  <p>Lists of the "top ten" religions differ. Some also include Confucianism, Zoroastrianism or Chinese folk religion. Each faith holds many schools and views; these summaries describe widely shared beliefs and are written to inform, not to rank or judge any tradition.</p>
+  <p>Lists of the "top ten" religions differ. Some also include Zoroastrianism or Chinese folk religion. Confucianism is here too, though many people see it as a philosophy or a way of life rather than a religion. Each faith holds many schools and views; these summaries describe widely shared beliefs and are written to inform, not to rank or judge any tradition.</p>
   <p>Verses are quoted from common English translations, which differ in wording.</p>
   <p><a href="privacy.html">Privacy policy and account deletion</a></p>
   <p><button class="wlink" id="wAgain" type="button">See the welcome page</button></p>
@@ -510,8 +513,8 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 <dialog class="welcome" id="welcome" aria-labelledby="wT"><div>
  <svg class="wf" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flame"/></svg>
  <h2 id="wT">Welcome to Religion Daily</h2>
- <p class="wl">Ten faiths. Their holy books. A few minutes a day.</p>
- <ul><li><b>Choose your books.</b> Study one scripture or all ten, from the Bible to the Quran to the Tao Te Ching.</li><li><b>Read a little every day.</b> Read a short passage, answer a question about it and earn XP.</li><li><b>Keep your streak.</b> Come back tomorrow and pick up right where you stopped.</li></ul>
+ <p class="wl">Eleven faiths. Their holy books. A few minutes a day.</p>
+ <ul><li><b>Choose your books.</b> Study one scripture or all eleven, from the Bible to the Quran to the Tao Te Ching.</li><li><b>Read a little every day.</b> Read a short passage, answer a question about it and earn XP.</li><li><b>Keep your streak.</b> Come back tomorrow and pick up right where you stopped.</li></ul>
  <button class="go" id="wGo" type="button">Start reading</button>
  <button class="wout" id="wSign" type="button" hidden>Sign in with Google</button>
  <p class="ws" id="wErr" aria-live="polite"></p>
@@ -557,6 +560,12 @@ const F=[
  books:[["Tao Te Ching (Daodejing)","81 short chapters on the Way and its virtue, attributed to Laozi. One of the most translated books in the world."],["Zhuangzi","Stories and parables on freedom and the natural way, by the philosopher Zhuang Zhou."],["Daozang (Taoist Canon)","About 1,400 texts of scripture, ritual and practice, compiled under the Ming dynasty in 1445."]],
  q:"The Tao that can be told is not the eternal Tao.",cite:"Tao Te Ching, chapter 1",year:-400,dated:"Tao Te Ching, about 400 BCE",
  extra:"Formal count; many more follow Taoist ways within Chinese folk religion."},
+{id:"confucianism",name:"Confucianism",m:6,count:"about 6 million",
+ facts:[["Began","About 500 BCE"],["Where","The state of Lu, in today's Shandong, China"],["Key teacher","Confucius (Kongzi), by tradition 551 to 479 BCE"],["Later teachers","Mencius, Xunzi, Zhu Xi"]],
+ beliefs:["Ren: humaneness, or care for other people, is the highest virtue.","Li: proper conduct, courtesy and ritual shape good character.","Xiao: respect and care for parents, elders and ancestors.","The junzi, or noble person, is made by learning and effort, not by birth.","A good society grows from good families and from leaders who set the example."],
+ books:[["Analects (Lunyu)","The sayings and conversations of Confucius and his students, in 20 short books, gathered after his death."],["Mencius (Mengzi)","The teachings of Mencius, who held that human nature is good."],["Great Learning and Doctrine of the Mean","Two short texts on improving oneself and living in balance. With the Analects and the Mencius they form the Four Books."],["Five Classics","Older works honoured by the tradition: the Book of Changes, the Book of Documents, the Book of Poetry, the Book of Rites, and the Spring and Autumn Annals."]],
+ q:"What you do not want done to yourself, do not do to others.",cite:"Analects 15:23 (translated by James Legge)",year:-500,dated:"Teaching of Confucius, about 500 BCE",
+ extra:"A rough estimate. Many more people live by Confucian values and see them as a way of life rather than a religion."},
 {id:"bahai",name:"Bahá'í Faith",m:6,count:"about 5 to 8 million",
  facts:[["Began","19th century CE (1863)"],["Where","Persia, today's Iran"],["Founder","Bahá'u'lláh, after the Báb"],["World centre","Haifa, Israel"]],
  beliefs:["One God, made known through a series of messengers that includes Abraham, Moses, Buddha, Jesus, Muhammad, the Báb and Bahá'u'lláh.","The oneness of humanity and of religion.","Equality of women and men.","Science and religion are in harmony.","Education for all, and an end to every kind of prejudice."],
@@ -664,10 +673,11 @@ addEventListener("touchend",e=>{if(!s)return;const t=e.changedTouches[0],dx=t.cl
 </div>
 <script>
 {
-const M={"christianity": {"src": "The Bible", "tr": "King James Version, public domain", "n": 3327, "file": "bible"}, "islam": {"src": "The Quran", "tr": "Translated by Marmaduke Pickthall (1930), public domain", "n": 1148}, "judaism": {"src": "The Torah", "tr": "Jewish Publication Society translation (1917), public domain", "n": 1134}, "buddhism": {"src": "The Dhammapada", "tr": "Translated by Bhikkhu Sujato, public domain (CC0)", "n": 136}, "hinduism": {"src": "The Bhagavad Gita", "tr": "The Song Celestial, translated by Sir Edwin Arnold (1885), public domain", "n": 113}, "taoism": {"src": "The Tao Te Ching", "tr": "Translated by James Legge (1891), public domain", "n": 81}, "bahai": {"src": "The Hidden Words of Bahá’u’lláh", "tr": "Translated by Shoghi Effendi; shared under the Bahá’í International Community’s free non commercial use terms", "n": 52}, "sikhism": {"src": "Japji Sahib, the opening of the Guru Granth Sahib", "tr": "Retold in plain English for this site", "n": 40}, "jainism": {"src": "The Jain Agamas and the Tattvartha Sutra", "tr": "Retold in plain English for this site", "n": 25}, "shinto": {"src": "The Kojiki (712 CE)", "tr": "Retold in plain English for this site", "n": 20}};
-const ORDER=["christianity","islam","hinduism","buddhism","sikhism","judaism","taoism","bahai","jainism","shinto"];
-const NAME={christianity:"Christianity",islam:"Islam",hinduism:"Hinduism",buddhism:"Buddhism",sikhism:"Sikhism",judaism:"Judaism",taoism:"Taoism",bahai:"Bahá'í Faith",jainism:"Jainism",shinto:"Shinto"};
-const N=ORDER.length,KEY="wr-daily-v1";
+const M={"christianity": {"src": "The Bible", "tr": "King James Version, public domain", "n": 3327, "file": "bible"}, "islam": {"src": "The Quran", "tr": "Translated by Marmaduke Pickthall (1930), public domain", "n": 1148}, "judaism": {"src": "The Torah", "tr": "Jewish Publication Society translation (1917), public domain", "n": 1134}, "buddhism": {"src": "The Dhammapada", "tr": "Translated by Bhikkhu Sujato, public domain (CC0)", "n": 136}, "hinduism": {"src": "The Bhagavad Gita", "tr": "The Song Celestial, translated by Sir Edwin Arnold (1885), public domain", "n": 113}, "taoism": {"src": "The Tao Te Ching", "tr": "Translated by James Legge (1891), public domain", "n": 81}, "confucianism": {"src": "The Analects of Confucius", "tr": "Translated by James Legge, public domain", "n": 251}, "bahai": {"src": "The Hidden Words of Bahá’u’lláh", "tr": "Translated by Shoghi Effendi; shared under the Bahá’í International Community’s free non commercial use terms", "n": 52}, "sikhism": {"src": "Japji Sahib, the opening of the Guru Granth Sahib", "tr": "Retold in plain English for this site", "n": 40}, "jainism": {"src": "The Jain Agamas and the Tattvartha Sutra", "tr": "Retold in plain English for this site", "n": 25}, "shinto": {"src": "The Kojiki (712 CE)", "tr": "Retold in plain English for this site", "n": 20}};
+const ORDER=["christianity","islam","hinduism","buddhism","sikhism","judaism","taoism","confucianism","bahai","jainism","shinto"];
+const NAME={christianity:"Christianity",islam:"Islam",hinduism:"Hinduism",buddhism:"Buddhism",sikhism:"Sikhism",judaism:"Judaism",taoism:"Taoism",confucianism:"Confucianism",bahai:"Bahá'í Faith",jainism:"Jainism",shinto:"Shinto"};
+/* N marks a finished day in saved progress. It stays 10 however many books there are, or old streaks would break */
+const N=10,B=ORDER.length,KEY="wr-daily-v1";
 const $=id=>document.getElementById(id);
 const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icon=id=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-${id}"/></svg>`;
@@ -683,14 +693,16 @@ const mig=x=>{if(!x||x.bv===2)return x;const o={...x,bv:2,jump:x.jump||{},pos:{.
  return o};
 let S=fresh();
 try{const l=JSON.parse(localStorage.getItem(KEY)||"null");if(l&&l.v===1)S=mig(l)}catch(e){}
-const rollover=()=>{const d=day();if(!S.today||S.today.d!==d){const st={};ORDER.forEach(f=>st[f]=S.pos[f]||0);S.today={d,start:st,done:[],xp:0}}};
+const rollover=()=>{const d=day();if(!S.today||S.today.d!==d){const st={};ORDER.forEach(f=>st[f]=S.pos[f]||0);S.today={d,start:st,done:[],xp:0}}
+ /* a book added to the app part way through a day */
+ ORDER.forEach(f=>{if(!Number.isFinite(S.today.start[f]))S.today.start[f]=S.pos[f]||0})};
 rollover();
 const idx=f=>S.today.start[f]%M[f].n;
 const round=f=>Math.floor(S.today.start[f]/M[f].n)+1;
 const isDone=f=>S.today.done.includes(f);
 /* how many parts of each book make a day: 1, 2 (the default) or 3 */
 const plen=()=>[1,2,3].includes(S.parts)?S.parts:2;
-/* the books this reader chose; everyone starts with all ten */
+/* the books this reader chose; everyone starts with all of them */
 const picks=()=>{const p=Array.isArray(S.pick)?ORDER.filter(f=>S.pick.includes(f)):[];return p.length?p:ORDER};
 const goal=()=>picks().length;
 const doneN=()=>picks().filter(isDone).length;
@@ -714,7 +726,8 @@ const merge=(a,b)=>{
  const ta=a.today,tb=b.today;
  if(ta&&tb&&ta.d===tb.d){const st={};ORDER.forEach(f=>st[f]=Math.min(ta.start?.[f]??0,tb.start?.[f]??0));
   o.today={d:ta.d,start:st,done:[...new Set([...(ta.done||[]),...(tb.done||[])])].filter(f=>ORDER.includes(f)),xp:Math.max(ta.xp||0,tb.xp||0),rd:{...(tb.rd||{}),...(ta.rd||{})},rev:!!(ta.rev||tb.rev)};
-  o.days[ta.d]=Math.max(o.days[ta.d]||0,Math.min(o.today.done.length,N))}
+  const pp=Array.isArray(o.pick)&&o.pick.length?o.pick:ORDER;
+  o.days[ta.d]=Math.max(o.days[ta.d]||0,pp.every(f=>o.today.done.includes(f))?N:Math.min(o.today.done.length,N-1))}
  else{const t=!ta?tb:!tb?ta:(ta.d>tb.d?ta:tb);o.today=t?{...t,start:{...t.start},done:[...(t.done||[])]}:null}
  if(o.today)ORDER.forEach(f=>{if(!o.today.done.includes(f))o.today.start[f]=o.pos[f]});
  return o};
@@ -768,7 +781,7 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),1
 const rnd=seed=>{let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const mix=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let QS=null;
-const written=()=>QS||(QS=fetch("r/questions.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{QS=null;return{}}));
+const written=()=>QS||(QS=fetch("r/questions.json?v=2").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{QS=null;return{}}));
 const textOf=it=>(it.v?it.v.map(r=>r[1]):it.p).map(t=>t.replace(/\s+/g," ").trim());
 /* whole thoughts of a readable length, cut only at punctuation */
 const lines=it=>{const out=[];
@@ -838,7 +851,7 @@ const render=()=>{
  const nx=P.find(f=>!isDone(f));
  $("path").innerHTML=P.map(f=>`<li><button class="node${isDone(f)?" done":""}${f===nx?" next":""}" data-f="${f}"><i>${icon(f)}</i><span><b>${E(NAME[f])}</b><small id="ref-${f}">${E(M[f].src)}</small>${f===S.faith?`<small class="mine">Your faith</small>`:""}</span></button></li>`).join("");
  P.forEach(f=>getItem(f,idx(f)).then(it=>{const el=$("ref-"+f);if(el)el.textContent=it.r}).catch(()=>{}));
- $("pickB").textContent=`Choose your books (${G} of ${N})`;
+ $("pickB").textContent=`Choose your books (${G} of ${B})`;
  document.querySelectorAll("#plen button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.p===plen())));
  drawMe();
  $("trk").innerHTML=P.map(f=>{const n=M[f].n,p=(S.pos[f]||0)%n,rd=Math.floor((S.pos[f]||0)/n);
@@ -989,7 +1002,7 @@ const opt=(l,v)=>l.map((x,i)=>`<option value="${i}"${i===v?" selected":""}>${E(x
 const last=(l,p)=>{let r=0;l.forEach((x,i)=>{if(x<=p)r=i});return r};
 const chapters=(p=-1)=>{const c=T[a.value][2];$("goBw").hidden=!c;if(c)b.innerHTML=opt(c.map((_,i)=>String(i+1)),p<0?0:last(c,p))};
 $("trk").addEventListener("click",async e=>{const x=e.target.closest(".goto");if(!x)return;f=x.dataset.f;
- try{toc=toc||await fetch("r/toc.json").then(r=>{if(!r.ok)throw 0;return r.json()})}catch(_){alert("The list could not load. Check your connection and try again.");return}
+ try{toc=toc||await fetch("r/toc.json?v=2").then(r=>{if(!r.ok)throw 0;return r.json()})}catch(_){alert("The list could not load. Check your connection and try again.");return}
  T=toc[f];const p=(S.pos[f]||0)%M[f].n,i=last(T.map(t=>t[1]),p);
  $("goT").textContent=M[f].src;$("goAl").textContent=T[0][2]?"Book":"Section";a.innerHTML=opt(T.map(t=>t[0]),i);chapters(p);
  $("goN").textContent=isDone(f)?"Your daily part starts here tomorrow. To read it now, tap this book on the Today tab, then Read the next part.":"Today's reading will start here and carry on in order.";d.showModal()});
@@ -999,7 +1012,7 @@ $("goS").onclick=()=>{const t=T[a.value],i=t[2]?t[2][b.value]:t[1],n=M[f].n;
  S.pos[f]=Math.floor((S.pos[f]||0)/n)*n+i;S.jump={...S.jump,[f]:Date.now()};if(!isDone(f))S.today.start[f]=S.pos[f];save();render();d.close()};}
 /* ---------- choosing books ---------- */
 {const d=$("pickD"),boxes=()=>[...d.querySelectorAll("input")];
-const count=()=>{const n=boxes().filter(x=>x.checked).length;$("pkSave").disabled=!n;$("pkSave").textContent=n?`Study ${n} book${n>1?"s":""}`:"Pick at least one book";$("pkAll").textContent=n===N?"Clear all":"Select all"};
+const count=()=>{const n=boxes().filter(x=>x.checked).length;$("pkSave").disabled=!n;$("pkSave").textContent=n?`Study ${n} book${n>1?"s":""}`:"Pick at least one book";$("pkAll").textContent=n===B?"Clear all":"Select all"};
 $("pickB").onclick=()=>{const p=picks();$("pkList").innerHTML=ORDER.map(f=>`<label><input type="checkbox" value="${f}"${p.includes(f)?" checked":""}><i>${icon(f)}</i><span><b>${E(M[f].src)}</b><small>${E(NAME[f])}${S.pos[f]%M[f].n?`, on part ${(S.pos[f]%M[f].n+1).toLocaleString("en-US")}`:""}</small></span></label>`).join("");count();d.showModal();d.scrollTop=0};
 d.addEventListener("change",count);
 $("pkAll").onclick=()=>{const on=boxes().some(x=>!x.checked);boxes().forEach(x=>x.checked=on);count()};
@@ -1110,14 +1123,14 @@ const akDraw=()=>{
  $("akT").textContent=one?"Which faith are you?":"Which faith would you like to study?";
  $("akP").textContent=one?"You can skip this. Other readers never see your answer.":"Pick one or more. You can change this any time.";
  $("akAll").hidden=one;
- $("akList").innerHTML=(one?FAITHS:FAITHS.slice(0,N)).map(([f,n])=>`<label><input type="${one?"radio":"checkbox"}" name="ak" value="${f}"${(one?akFaith===f:akPick.includes(f))?" checked":""}>${M[f]?`<i>${icon(f)}</i>`:""}<span><b>${E(n)}</b>${one?"":`<small>${E(M[f].src)}</small>`}</span></label>`).join("");
+ $("akList").innerHTML=(one?FAITHS:FAITHS.slice(0,B)).map(([f,n])=>`<label><input type="${one?"radio":"checkbox"}" name="ak" value="${f}"${(one?akFaith===f:akPick.includes(f))?" checked":""}>${M[f]?`<i>${icon(f)}</i>`:""}<span><b>${E(n)}</b>${one?"":`<small>${E(M[f].src)}</small>`}</span></label>`).join("");
  $("akL").textContent=one?(akSolo?"Remove answer":"Skip"):"Back";akCount();askBox.scrollTop=0;$("akT").focus({preventScroll:true})};
-const akCount=()=>{const v=akv();$("akR").disabled=!v.length;$("akR").textContent=akStep===1?(akSolo?"Save":"Next"):v.length?"Start studying":"Pick at least one";$("akAll").textContent=v.length===N?"Clear all":"Select all"};
+const akCount=()=>{const v=akv();$("akR").disabled=!v.length;$("akR").textContent=akStep===1?(akSolo?"Save":"Next"):v.length?"Start studying":"Pick at least one";$("akAll").textContent=v.length===B?"Clear all":"Select all"};
 const ask=(solo=false)=>{akSolo=solo;akStep=1;akFaith=S.faith||"";akPick=Array.isArray(S.pick)?[...S.pick]:[];askBox.showModal();akDraw()};
 const maybeAsk=()=>{if(A.user&&remote&&!S.askAt&&!document.querySelector("dialog[open]")&&!L.classList.contains("on"))ask()};
 const setFaith=f=>{if(f!==(S.faith||"")){S.faith=f;S.faithAt=Date.now()}};
 askBox.addEventListener("change",akCount);
-$("akAll").onclick=()=>{akPick=akv().length===N?[]:[...ORDER];askBox.querySelectorAll("input").forEach(x=>x.checked=akPick.includes(x.value));akCount()};
+$("akAll").onclick=()=>{akPick=akv().length===B?[]:[...ORDER];askBox.querySelectorAll("input").forEach(x=>x.checked=akPick.includes(x.value));akCount()};
 $("akL").onclick=()=>{
  if(akStep===2){akPick=akv();akStep=1;akDraw();return}
  akFaith="";if(akSolo){setFaith("");save();askBox.close();drawAccount()}else{akStep=2;akDraw()}};
@@ -1193,7 +1206,7 @@ function drawAccount(){
 }
 /* ---------- places of worship near a ZIP code ----------
    The ZIP code goes to Zippopotam.us for its location, and the location to OpenStreetMap's Overpass service. */
-{const REL={christianity:["christian","church"],islam:["muslim","mosque"],hinduism:["hindu","temple"],buddhism:["buddhist","temple"],sikhism:["sikh","gurdwara"],judaism:["jewish","synagogue"],taoism:["taoist","temple"],bahai:["bahai","Bahá'í centre"],jainism:["jain","temple"],shinto:["shinto","shrine"]};
+{const REL={christianity:["christian","church"],islam:["muslim","mosque"],hinduism:["hindu","temple"],buddhism:["buddhist","temple"],sikhism:["sikh","gurdwara"],judaism:["jewish","synagogue"],taoism:["taoist","temple"],confucianism:["confucian","temple"],bahai:["bahai","Bahá'í centre"],jainism:["jain","temple"],shinto:["shinto","shrine"]};
 const ZK="wr-zip",OP=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"],RAD=[3,15,60,200,480];
 const miles=(a,b,c,d)=>{const t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*3958.8*Math.asin(Math.sqrt(h))};
 const ask=async q=>{let last;for(const u of OP){try{const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});if(r.ok)return(await r.json()).elements||[];last=r.status}catch(e){last=e}}throw last};

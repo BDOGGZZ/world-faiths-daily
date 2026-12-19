@@ -2,13 +2,13 @@
 
 **App name:** Religion Daily
 
-**Short description:** Read a part of ten world scriptures every day and keep your streak.
+**Short description:** Read a part of eleven world scriptures every day and keep your streak.
 
 **Full description:**
 
 Read a little of the world's great scriptures every day.
 
-Each day you get one short reading from ten faiths, then a quick question to check you read it. Finish all ten to keep your streak. Tomorrow picks up where you stopped.
+Each day you get one short reading from eleven faiths, then a quick question to check you read it. Finish all eleven to keep your streak. Tomorrow picks up where you stopped.
 
 What you read:
 - Christianity: the Bible, Genesis to Revelation (King James Version)

@@ -1,10 +1,10 @@
 # World faiths and their scriptures
 
-An illustrated guide to ten major world religions (Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, the Bahá'í Faith, Jainism and Shinto), with a daily reading app built in.
+An illustrated guide to eleven major world religions (Christianity, Islam, Hinduism, Buddhism, Sikhism, Judaism, Taoism, Confucianism, the Bahá'í Faith, Jainism and Shinto), with a daily reading app built in.
 
 ## Daily reading
 
-Choose which of the ten holy books to study. Each day you read one short part of each one you chose and answer a question about what you just read. Finish them all to keep your streak. Readings continue where you left off, so over time you read each text from beginning to end.
+Choose which of the eleven holy books to study. Each day you read one short part of each one you chose and answer a question about what you just read. Finish them all to keep your streak. Readings continue where you left off, so over time you read each text from beginning to end.
 
 ## Running it
 
