@@ -260,6 +260,16 @@ header .wrap>div{display:flex;align-items:center;gap:18px}
 .board li.empty{display:block;color:var(--soft);padding:18px 6px}
 .prof{background:var(--tint)}
 .stats.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+/* places of worship */
+.near{background:var(--tint)}.near .wrap{max-width:900px}.near h2{font-size:clamp(30px,4vw,44px)}.near .nameF{margin-top:8px}
+.nearl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.nearl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.nearl i{width:48px;height:48px;border-radius:14px;background:var(--tile);color:#fff;--hole:var(--tile);padding:10px}.nearl i svg{display:block;width:100%;height:100%}
+.nearl b{display:block;font-size:14px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.nearl .pl{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.2;margin:2px 0}
+.nearl small{display:block;color:var(--soft);font-size:15px}
+.nearl .goto{margin:4px 0 0;padding:8px 0;display:inline-block}
+.nearl li.none .pl{color:var(--soft);font-family:inherit;font-size:16px}
 /* reading length */
 .plen{margin-top:18px}
 .plen>span{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px}
@@ -437,6 +447,15 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <div class="tab" data-t="faiths" hidden>
+<section class="near band" id="near">
+ <div class="wrap">
+  <h2>Places of worship near you</h2>
+  <p class="lede">Enter a US ZIP code to find the nearest place of worship for each of the ten faiths: a church, mosque, temple, gurdwara, synagogue, Bahá'í centre or shrine.</p>
+  <form id="nearF" class="nameF"><label for="zip">ZIP code</label><div><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="For example 85004"><button class="go" type="submit">Find</button></div><p class="save" id="nearMsg" aria-live="polite"></p></form>
+  <ol class="nearl" id="nearL"></ol>
+  <p class="save">Places come from OpenStreetMap, which volunteers keep up to date, so a place may be missing, closed or moved. Check before you visit. Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Your ZIP code is remembered only on this device.</p>
+ </div>
+</section>
 <section class="hero band">
  <div class="wrap">
   <div>
@@ -1172,6 +1191,38 @@ function drawAccount(){
  $("pFaith").onclick=()=>ask(true);
  $("pDel").onclick=deleteAccount;
 }
+/* ---------- places of worship near a ZIP code ----------
+   The ZIP code goes to Zippopotam.us for its location, and the location to OpenStreetMap's Overpass service. */
+{const REL={christianity:["christian","church"],islam:["muslim","mosque"],hinduism:["hindu","temple"],buddhism:["buddhist","temple"],sikhism:["sikh","gurdwara"],judaism:["jewish","synagogue"],taoism:["taoist","temple"],bahai:["bahai","Bahá'í centre"],jainism:["jain","temple"],shinto:["shinto","shrine"]};
+const ZK="wr-zip",OP=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"],RAD=[3,15,60,200,480];
+const miles=(a,b,c,d)=>{const t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*3958.8*Math.asin(Math.sqrt(h))};
+const ask=async q=>{let last;for(const u of OP){try{const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});if(r.ok)return(await r.json()).elements||[];last=r.status}catch(e){last=e}}throw last};
+const addr=t=>[[t["addr:housenumber"],t["addr:street"]].filter(Boolean).join(" "),t["addr:city"]].filter(Boolean).join(", ");
+const msg=t=>{$("nearMsg").textContent=t};
+const draw=(best,fin)=>{$("nearL").innerHTML=ORDER.map(f=>{const b=best[f],k=REL[f][1];
+ if(!b)return `<li class="none"><i>${icon(f)}</i><div><b>${E(NAME[f])}</b><span class="pl">${fin?`No ${E(k)} found within 300 miles`:"Searching farther away"}</span></div></li>`;
+ const go=`https://www.google.com/maps/dir/?api=1&destination=${b.la.toFixed(6)},${b.lo.toFixed(6)}`;
+ return `<li><i>${icon(f)}</i><div><b>${E(NAME[f])}</b><span class="pl">${E(b.name||"Unnamed "+k)}</span><small>${b.d<0.1?"Under 0.1":b.d.toFixed(1)} miles away${b.a?", "+E(b.a):""}</small><a class="goto" href="${go}" target="_blank" rel="noopener">Directions</a></div></li>`}).join("")};
+let busy=false;
+const find=async zip=>{if(busy)return;busy=true;$("nearL").innerHTML="";msg("Looking up "+zip);
+ try{
+  let lat,lon,place;
+  try{const r=await fetch("https://api.zippopotam.us/us/"+zip);if(r.status===404){msg("That ZIP code was not found. Check it and try again.");return}
+   if(!r.ok)throw 0;const p=(await r.json()).places?.[0];if(!p)throw 0;lat=+p.latitude;lon=+p.longitude;place=p["place name"]+", "+p["state abbreviation"]}
+  catch(e){msg("Could not look up that ZIP code right now. Check your connection and try again.");return}
+  const best={};let left=[...ORDER];
+  for(const km of RAD){if(!left.length)break;msg(`Searching within ${Math.round(km*.621)} miles of ${place}`);
+   const q="[out:json][timeout:25];"+left.map(f=>`nwr["amenity"="place_of_worship"]["religion"="${REL[f][0]}"](around:${km*1000},${lat},${lon});out center 80;`).join("");
+   let els;try{els=await ask(q)}catch(e){msg("The places search is busy right now. Please try again in a minute.");if(Object.keys(best).length)draw(best,true);return}
+   for(const el of els){const t=el.tags||{},f=left.find(x=>REL[x][0]===t.religion),la=el.lat??el.center?.lat,lo=el.lon??el.center?.lon;if(!f||la==null)continue;
+    const d=miles(lat,lon,la,lo);if(!best[f]||d<best[f].d)best[f]={d,la,lo,name:t.name||t["name:en"]||"",a:addr(t)}}
+   left=left.filter(f=>!best[f]);draw(best,false)}
+  draw(best,true);msg(`Nearest to ${place}`);
+ }finally{busy=false}};
+try{const z=localStorage.getItem(ZK);if(z)$("zip").value=z}catch(e){}
+$("nearF").onsubmit=e=>{e.preventDefault();const z=$("zip").value.replace(/\D/g,"");$("zip").value=z;
+ if(!/^\d{5}$/.test(z)){msg("Please enter a 5 digit US ZIP code.");return}
+ try{localStorage.setItem(ZK,z)}catch(e){}find(z)};}
 /* ---------- daily reminders ---------- */
 const RK={"v": "BNaHKrPVOcK5IxfYkvhX9p5uqfFuDW-DFzpXbXSSvXqo4ennmHu_8h7h71noShQTP4ROJme6LQ2u3wSehfGXjcQ", "n": "uwxis30HnARiA4_xxJMvQFKFDPne85bkoCLAxQiRF5WYL56mktLLNWLMxRObSrOWRp2yNtKJ9ZM3djQaE7eKcyudfnHR9_CEEPCvPzsP1DVtHZV1KmFS6M2LXLS_MoHUpth8K1YXCChnsRaCanzzKVsjd5WRwdQ24YPWV1R2jTooHW8dlk7wXlPRXCenDEwJn4qZ_3lAWYAgMhxcjs0cVhjS2-Wv61xg5fwXWIw_5GD7Vkkxn9S2-FvgD2lMTsS_PFiC-CI26VlypbEgoapUQR-XNFrsl0UePGG7-75V-sqdCw5jjKV_u8SMperTd5X0HMZ_bs0iDGYj0cwcbzB5rw", "e": "AQAB"},RKEY="wr-remind",STATE="https://raw.githubusercontent.com/BDOGGZZ/world-faiths-daily/reminder-state/last.json";
 const rmGet=()=>{try{return JSON.parse(localStorage.getItem(RKEY)||"null")}catch(e){return null}};
