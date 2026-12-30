@@ -6,6 +6,10 @@ An illustrated guide to eleven major world religions (Christianity, Islam, Hindu
 
 Choose which of the eleven holy books to study. Each day you read one short part of each one you chose and answer a question about what you just read. Finish them all to keep your streak. Readings continue where you left off, so over time you read each text from beginning to end.
 
+## Narration
+
+Tap Listen on any reading to hear it read aloud, with the paragraph being read highlighted. The Voice button changes the voice and speed, and can make every reading start by itself. It uses the voices built into the phone or browser (the Web Speech API), so there are no audio files and nothing to pay for.
+
 ## Running it
 
 Open `index.html` through any static web server (for example `python3 -m http.server`) and visit it in a browser. The readings load from the `r/` folder, so opening the file directly from disk will not work.

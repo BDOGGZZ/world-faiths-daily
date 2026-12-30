@@ -200,6 +200,14 @@ footer p{margin:0}
 .passage p{margin:0 0 14px;white-space:pre-line}
 .passage sup{font-size:12px;color:var(--pop);font-weight:700;margin-right:4px}
 .passage.poem p{white-space:pre-line}
+.passage p.now{background:var(--pale);border-radius:10px;box-shadow:0 0 0 8px var(--pale)}
+.nar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 20px}
+.nar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:700 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.nar button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.nar button[hidden]{display:none}
+.nar .npl{background:var(--yel);border-color:var(--yel);color:#111;min-width:128px}.nar .npl svg{width:20px;height:20px;fill:currentColor}
+.nar .nms{flex:1 1 100%;margin:0;font-size:15px;color:var(--soft)}.nar .nms:empty{display:none}
+.nrc{display:flex;gap:12px;align-items:center;margin-top:16px;cursor:pointer}.nrc input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--yel)}
 .tr{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);padding-top:10px;margin-top:8px}
 .quiz h3{font-size:24px;margin:8px 0 14px}
 .qs{font-size:19px;line-height:1.6;background:var(--tint);border-radius:14px;padding:16px 18px;margin:0 0 16px}
@@ -629,6 +637,7 @@ $("faiths").innerHTML=F.map((f,i)=>`<section class="faith band" id="${f.id}" ari
 <dialog class="getapp pick" id="moreD" aria-labelledby="mrT"><h2 id="mrT">Keep reading</h2><p class="save">Today is done and your streak is safe. Pick a book to carry on from where you are. Extra parts earn XP too.</p><div class="pkl" id="mrL"></div><div class="pkf"><button class="out" id="mrX" type="button">Close</button></div></dialog>
 <dialog class="getapp pick" id="sgD" aria-labelledby="sgT"><svg class="sgf" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flame"/></svg><h2 id="sgT"></h2><p class="save" id="sgP"></p><div class="pkl" id="sgL"></div><div class="pkf"><button class="out" id="sgX" type="button">Not now</button><button class="go" id="sgGo" type="button">Set my goal</button></div></dialog>
 <dialog class="getapp" id="remD" aria-labelledby="rmT"><h2 id="rmT">Daily reminder</h2><p class="save" id="rmP"></p><div class="gof" id="rmF"><label><span>Remind me at</span><select id="rmS"></select></label></div><p class="save" id="rmM" aria-live="polite"></p><button class="out" id="rmOff" type="button" hidden>Turn off reminders</button><div class="pkf"><button class="out" id="rmX" type="button">Close</button><button class="go" id="rmGo" type="button"></button></div></dialog>
+<dialog class="getapp" id="narD" aria-labelledby="nrT"><h2 id="nrT">Narration</h2><div class="gof"><label><span>Voice</span><select id="nrV"></select></label><label><span>Speed</span><select id="nrS"><option value="0.75">Slow</option><option value="0.9">Relaxed</option><option value="1">Normal</option><option value="1.25">Fast</option><option value="1.5">Faster</option></select></label></div><label class="nrc"><input type="checkbox" id="nrA"><span>Start reading aloud by itself when a reading opens</span></label><p class="save">The voices come from your phone or browser, so the choices are different on each device.</p><div class="pkf"><button class="out" id="nrTry" type="button">Hear a sample</button><button class="go" id="nrX" type="button">Done</button></div></dialog>
 <dialog class="getapp" id="getapp" aria-labelledby="gaT"><h2 id="gaT">Get the app, free</h2><ol id="gaSteps"></ol><p class="save">It gets its own icon, opens full screen, and keeps readings you have opened for when you are offline.</p><form method="dialog"><button class="go">Got it</button></form></dialog>
 <script>
 {
@@ -858,6 +867,66 @@ const render=()=>{
   return `<div class="trk"><span>${E(NAME[f])}</span><div class="bg"><span style="width:${(p/n*100).toFixed(1)}%"></span></div><small>${E(M[f].src)}: part ${(p+1).toLocaleString("en-US")} of ${n.toLocaleString("en-US")}${rd?`, finished ${rd} time${rd>1?"s":""}`:""}<button class="goto" type="button" data-f="${f}" aria-label="Go to a place in ${E(M[f].src)}">Go to</button></small></div>`}).join("");
 };
 
+/* ---------- narration: the device's own voice reads the passage aloud ---------- */
+const NAR=(()=>{
+ const sy=window.speechSynthesis,ok=!!(sy&&window.SpeechSynthesisUtterance),NK="wr-narration";
+ let P={rate:1,voice:"",auto:false};try{P={...P,...JSON.parse(localStorage.getItem(NK)||"{}")}}catch(e){}
+ const keep=()=>{try{localStorage.setItem(NK,JSON.stringify(P))}catch(e){}};
+ /* run goes up each time speech is cut off, so late events from old speech are ignored */
+ let box=null,ps=[],Q=[],at=0,on=false,run=0,utt=null,dog=0,lock=null;
+ const JOKE=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
+ const grade=v=>(/natural|premium|neural/i.test(v.name)?8:/enhanced|google/i.test(v.name)?6:/samantha|daniel|karen/i.test(v.name)?3:0)+(/^en[-_]US/i.test(v.lang)?2:0)+(v.default?1:0);
+ const voices=()=>ok?sy.getVoices().filter(v=>/^en/i.test(v.lang)&&!JOKE.test(v.name)).sort((a,b)=>grade(b)-grade(a)):[];
+ const voice=()=>{const V=voices();return V.find(v=>v.voiceURI===P.voice)||V[0]||null};
+ /* words in capitals would be spelled out by some voices */
+ const clean=t=>t.replace(/\b\p{Lu}{2,}\b/gu,w=>/^[IVXLC]+$/.test(w)?w:w[0]+w.slice(1).toLowerCase()).replace(/\s*[—–]+\s*/g,", ").replace(/\s+/g," ").trim();
+ /* short pieces, because some browsers go silent part way through long ones */
+ const cut=t=>{const out=[];for(let x of clean(t).split(/(?<=[.!?;:][”’"')]*)\s+/)){
+   while(x.length>180){const c=x.slice(0,180);let k=c.lastIndexOf(",")+1;if(k<60)k=c.lastIndexOf(" ");if(k<1)k=180;out.push(x.slice(0,k).trim());x=x.slice(k).trim()}
+   if(!/[\p{L}\p{N}]/u.test(x))continue;
+   const l=out.length-1;if(l>=0&&out[l].length+x.length<140)out[l]+=" "+x;else out.push(x)}return out};
+ const msg=t=>{const m=box&&box.querySelector(".nms");if(m)m.textContent=t};
+ const draw=()=>{if(!box)return;const b=box.querySelector(".npl");
+  b.innerHTML=on?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>${at?"Resume":"Listen"}`;
+  box.querySelector(".nre").hidden=!at;
+  ps.forEach((p,i)=>p.classList.toggle("now",!!Q[at]&&(on||at>0)&&Q[at].p===i))};
+ const awake=async w=>{try{if(!w){const l=lock;lock=null;if(l)await l.release();return}
+  if(!lock&&navigator.wakeLock){const l=await navigator.wakeLock.request("screen");if(on&&!lock){lock=l;l.addEventListener("release",()=>{if(lock===l)lock=null})}else l.release()}}catch(e){}};
+ const halt=()=>{on=false;run++;clearTimeout(dog);if(ok)sy.cancel();awake(false)};
+ const fail=()=>{halt();draw();msg("Narration could not play. Check that your device has a voice installed, or pick another voice under Voice.")};
+ const say=(text,id,start,end)=>{const u=utt=new SpeechSynthesisUtterance(text),v=voice();if(v)u.voice=v;u.lang=v?v.lang.replace("_","-"):"en-US";u.rate=P.rate;
+  u.onstart=()=>{if(id===run){clearTimeout(dog);start&&start()}};u.onend=()=>{if(id===run)end()};u.onerror=()=>{if(id===run)fail()};
+  clearTimeout(dog);dog=setTimeout(()=>{if(id===run)fail()},8000);sy.speak(u)};
+ const step=id=>{if(id!==run)return;
+  if(at>=Q.length){at=0;halt();draw();msg("Finished.");return}
+  draw();const p=ps[Q[at].p],B=$("lbody").getBoundingClientRect(),R=p.getBoundingClientRect();
+  if(!at||Q[at-1].p!==Q[at].p)if(R.top<B.top+20||R.bottom>B.bottom-20)p.scrollIntoView({block:R.height>B.height*.8?"start":"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  say(Q[at].t,id,null,()=>{clearTimeout(dog);at++;step(id)})};
+ const play=()=>{if(!Q.length)return;const was=sy.speaking||sy.pending;halt();msg("");on=true;const id=run;awake(true);draw();
+  /* a new voice started right after a cancel can be dropped, so wait a moment then */
+  if(was)setTimeout(()=>step(id),80);else step(id)};
+ const pause=()=>{halt();draw()};
+ const stop=()=>{if(ok)halt();box=null;ps=[];Q=[];at=0};
+ /* puts the controls above a passage; go starts it straight away */
+ const mount=(el,passage,go)=>{stop();if(!ok)return;box=el;ps=[...passage.querySelectorAll("p")];
+  Q=ps.flatMap((p,i)=>{const c=p.cloneNode(true);c.querySelectorAll("sup").forEach(x=>x.remove());return cut(c.textContent).map(t=>({t,p:i}))});
+  el.className="nar";el.setAttribute("role","group");el.setAttribute("aria-label","Narration");
+  el.innerHTML=`<button type="button" class="npl"></button><button type="button" class="nre" hidden>Start over</button><button type="button" class="nst">Voice</button><p class="nms" role="status"></p>`;
+  el.querySelector(".npl").onclick=()=>on?pause():play();
+  el.querySelector(".nre").onclick=()=>{at=0;play()};
+  el.querySelector(".nst").onclick=opts;draw();if(go||P.auto)play()};
+ const D=$("narD");
+ const list=()=>{const V=voices(),c=voice(),s=$("nrV");s.disabled=!V.length;
+  s.innerHTML=V.length?V.map(v=>`<option value="${E(v.voiceURI)}"${v===c?" selected":""}>${E(v.name)} (${E(v.lang.replace("_","-"))})</option>`).join(""):`<option>Your device's voice</option>`};
+ const opts=()=>{if(on)pause();list();$("nrS").value=String(P.rate);if(!$("nrS").value)$("nrS").value="1";$("nrA").checked=!!P.auto;D.showModal()};
+ if(ok){sy.addEventListener?.("voiceschanged",()=>{if(D.open)list()});sy.getVoices();
+  $("nrV").onchange=e=>{P.voice=e.target.value;keep()};$("nrS").onchange=e=>{P.rate=+e.target.value;keep()};$("nrA").onchange=e=>{P.auto=e.target.checked;keep()};
+  $("nrTry").onclick=()=>{const was=sy.speaking||sy.pending;halt();const id=run,f=()=>{if(id===run)say("This is how your daily reading will sound.",id,null,()=>clearTimeout(dog))};was?setTimeout(f,80):f()};
+  $("nrX").onclick=()=>D.close();D.addEventListener("close",()=>{if(!on)halt()});
+  addEventListener("pagehide",()=>{halt();draw()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&on)awake(true)})}
+ return{mount,stop,playing:()=>on}})();
+
 /* ---------- lesson ---------- */
 const L=$("lesson"),lin=$("lin"),foot=$("lfoot"),lgo=$("lgo"),fb=$("fb");
 let queue=[],cur=null,phase="",step=null,quizP=null,lastFocus=null,review=false,extra=false;
@@ -870,6 +939,7 @@ const second=t=>{$("lgo2").hidden=!t;$("lgo2").textContent=t||""};
 const bar=()=>{$("lbar").style.width=(doneN()/goal()*100)+"%";$("lxp").textContent="+"+S.today.xp+" XP today"};
 const setFoot=(cls,msg,btn,show=true)=>{second("");foot.className="lfoot"+(cls?" "+cls:"");fb.textContent=msg;lgo.textContent=btn;lgo.hidden=!show};
 const showRead=async f=>{
+ const talk=NAR.playing();NAR.stop();
  cur=f;phase="read";lin.innerHTML=`<p class="ref">Loading the reading</p>`;setFoot("","", "I've read it",false);$("lbody").scrollTop=0;
  let it;try{it=await getItem(f,at(f))}catch(e){lin.innerHTML=`<p class="ref">This reading could not load. Check your connection and try again.</p>`;setFoot("","","Try again");phase="retry";return}
  if(cur!==f)return;step=it;const T=tparts(),lastP=pk>=T-1;
@@ -877,12 +947,14 @@ const showRead=async f=>{
  const body=it.v?it.v.map(([n,t])=>`<p><sup>${E(n)}</sup>${E(t)}</p>`).join(""):it.p.map(t=>`<p>${E(t)}</p>`).join("");
  lin.innerHTML=`<div class="lhead"><i>${icon(f)}</i><div><h2>${E(NAME[f])}</h2><p>${E(M[f].src)}${extra?", extra reading":round(f)>1?`, reading through again (round ${round(f)})`:""}${T>1?`, part ${pk+1} of ${T}`:""}</p></div></div>
  ${f===S.faith&&!review?`<p class="mynote">${E(OWN(f))}</p>`:""}
- <p class="ref">${E(it.r)}</p><div class="passage${it.poem?" poem":""}">${body}</div>
+ <p class="ref">${E(it.r)}</p><div id="nar"></div><div class="passage${it.poem?" poem":""}">${body}</div>
  <p class="tr">${E(M[f].tr)}.${it.retold?" These are summaries of the teaching, not a word for word translation.":""}</p>`;
+ NAR.mount($("nar"),lin.querySelector(".passage"),talk);
  if(review){setFoot("","Already read today","Read the next part");second("Close")}else setFoot("",lastP?"":`Part ${pk+1} of ${T}`,lastP?"I've read it":`Next part (${pk+2} of ${T})`);
  lgo.focus({preventScroll:true});
 };
 const showQuiz=async()=>{
+ NAR.stop();
  const f=cur,it=step;phase="wait";setFoot("","Getting your questions ready","Continue",false);const q=await quizP;if(cur!==f||step!==it)return;
  qs=Array.isArray(q)?q:[];qi=0;score=0;
  if(!qs.length){score=1;finish(true,"Reading complete.");return}
@@ -941,7 +1013,7 @@ const open=f=>{
  L.classList.add("on");document.body.style.overflow="hidden";bar();
  if(review)showRead(f);else if(queue.length)showRead(queue[0]);else showDone();
 };
-const close=()=>{bonus=false;L.classList.remove("on");document.body.style.overflow="";cur=null;render();lastFocus?.focus?.({preventScroll:true});
+const close=()=>{NAR.stop();bonus=false;L.classList.remove("on");document.body.style.overflow="";cur=null;render();lastFocus?.focus?.({preventScroll:true});
  /* ask for a goal after the first reading, and again once a goal is reached */
  if(!review&&S.today.done.length&&(!S.sgAt||(S.sg&&S.sgNo!==S.sg&&streak()>=S.sg)))askGoal()};
 /* ---------- streak goal ---------- */
@@ -992,7 +1064,7 @@ lin.addEventListener("click",e=>{
 });
 $("plen").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;S.parts=+b.dataset.p;S.partsAt=Date.now();save();render()});
 $("lx").addEventListener("click",close);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&L.classList.contains("on"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&L.classList.contains("on")&&!document.querySelector("dialog[open]"))close()});
 const start=()=>{rollover();allDone()?askMore():open()};
 $("go").addEventListener("click",start);
 $("heroGo").addEventListener("click",start);
